@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sundial Yoga — Small-batch yoga studio in Goa</title>
+  <meta name="description" content="Sundial Yoga is a 14-mat studio in Assagao, Goa. Morning vinyasa, strength for women, restorative evenings and weekend workshops with a trial class." />
+  <style>
+    :root { --sage: #e8efe3; --paper: #fbfdf8; --moss: #2f4a34; --leaf: #5a7d5e; --clay: #c97b4a; --ink: #23301f; --muted: #5e6e59; --line: #cfdcc7; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--sage); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { width: min(1060px, 92%); margin: 0 auto; }
+    header { background: var(--paper); border-bottom: 1.5px solid var(--moss); position: sticky; top: 0; z-index: 10; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--moss); font-weight: 700; font-size: 1.2rem; letter-spacing: .01em; }
+    .sun { width: 24px; height: 24px; border-radius: 50%; background: var(--clay); border: 2px solid var(--moss); position: relative; flex: none; }
+    .sun::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 2px; background: var(--moss); transform: translate(-50%, -50%) rotate(-35deg); }
+    nav a { color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 600; margin-left: 24px; }
+    nav a:hover { color: var(--clay); }
+    .hero { padding: 66px 0 56px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .kicker { text-transform: uppercase; letter-spacing: .18em; font-size: .7rem; font-weight: 700; color: var(--clay); }
+    h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); line-height: 1.06; letter-spacing: -.03em; margin: 14px 0 16px; color: var(--moss); font-weight: 700; }
+    .hero p { color: var(--muted); max-width: 46ch; font-size: 1.03rem; }
+    .cta { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+    .btn { display: inline-block; font-weight: 700; font-size: .9rem; padding: 12px 20px; border-radius: 999px; text-decoration: none; border: 2px solid var(--moss); cursor: pointer; font-family: inherit; }
+    .btn-fill { background: var(--moss); color: var(--paper); }
+    .btn-fill:hover { background: #223626; }
+    .btn-line { color: var(--moss); background: transparent; }
+    .mat { background: var(--paper); border: 2px solid var(--moss); border-radius: 26px 26px 12px 12px; padding: 30px 26px; box-shadow: 8px 8px 0 var(--clay); text-align: center; }
+    .lotus { width: 130px; height: 84px; margin: 8px auto 22px; position: relative; }
+    .lotus i { position: absolute; bottom: 0; left: 50%; width: 46px; height: 78px; background: var(--leaf); border: 2px solid var(--moss); border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; transform-origin: 50% 100%; }
+    .lotus i:nth-child(1) { transform: translateX(-50%) rotate(-48deg); background: #9dbb9f; }
+    .lotus i:nth-child(2) { transform: translateX(-50%) rotate(48deg); background: #9dbb9f; }
+    .lotus i:nth-child(3) { transform: translateX(-50%) rotate(-24deg); background: #7da283; }
+    .lotus i:nth-child(4) { transform: translateX(-50%) rotate(24deg); background: #7da283; }
+    .lotus i:nth-child(5) { transform: translateX(-50%) rotate(0deg); background: var(--clay); }
+    .mat strong { display: block; color: var(--moss); font-size: 1.05rem; }
+    .mat span { font-size: .82rem; color: var(--muted); }
+    section { padding: 58px 0; border-top: 1.5px solid var(--line); }
+    h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); color: var(--moss); letter-spacing: -.025em; margin-bottom: 8px; }
+    .intro { color: var(--muted); max-width: 56ch; margin-bottom: 24px; }
+    .classes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .class { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .class .level { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); }
+    .class h3 { color: var(--moss); font-size: 1.18rem; }
+    .class p { font-size: .9rem; color: var(--muted); flex: 1; }
+    .class .when { font-size: .8rem; font-weight: 700; color: var(--moss); border-top: 1px dashed var(--line); padding-top: 10px; }
+    .table-wrap { overflow-x: auto; background: var(--paper); border: 2px solid var(--moss); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: .86rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: var(--moss); color: var(--paper); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+    tbody tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: 700; color: var(--moss); white-space: nowrap; }
+    .empty { color: var(--clay); font-weight: 700; }
+    .trial { display: grid; grid-template-columns: .95fr 1.05fr; gap: 36px; align-items: start; }
+    .trial ul { list-style: none; display: grid; gap: 10px; margin-top: 16px; font-size: .92rem; color: var(--muted); }
+    .trial li { display: flex; gap: 10px; }
+    .trial li::before { content: "✓"; color: var(--clay); font-weight: 700; }
+    form { background: var(--paper); border: 2px solid var(--moss); border-radius: 18px; padding: 24px; display: grid; gap: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 5px; }
+    input, select { width: 100%; font: inherit; font-size: .94rem; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); }
+    input:focus, select:focus { outline: 2px solid var(--clay); outline-offset: 1px; }
+    .msg { font-size: .88rem; min-height: 1.2em; color: var(--moss); font-weight: 600; }
+    footer { border-top: 1.5px solid var(--line); padding: 26px 0 38px; font-size: .84rem; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 860px) {
+      .hero, .trial { grid-template-columns: 1fr; }
+      .classes { grid-template-columns: 1fr; }
+      nav a { margin-left: 14px; font-size: .82rem; }
+    }
+    @media (max-width: 560px) {
+      nav a:not(.keep) { display: none; }
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><span class="sun" aria-hidden="true"></span>Sundial Yoga</a>
+      <nav aria-label="Main">
+        <a href="#classes">Classes</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#trial" class="keep">Trial class</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <p class="kicker">14 mats · Assagao, Goa</p>
+        <h1>Move slowly. Breathe loudly. Stay a while.</h1>
+        <p>A small open-air shala under a mango tree, ten minutes from Anjuna. We teach vinyasa in the mornings, strength in the evenings, and restorative yoga when the week has been too much.</p>
+        <div class="cta">
+          <a class="btn btn-fill" href="#trial">Book a ₹300 trial</a>
+          <a class="btn btn-line" href="#schedule">See the schedule</a>
+        </div>
+      </div>
+      <div class="mat">
+        <div class="lotus" role="img" aria-label="Illustration of a lotus flower"><i></i><i></i><i></i><i></i><i></i></div>
+        <strong>First class is a real class</strong>
+        <span>No sales pitch. Mats, blocks and chai after are included.</span>
+      </div>
+    </div>
+
+    <section id="classes">
+      <div class="wrap">
+        <h2>Three kinds of mornings</h2>
+        <p class="intro">All levels are welcome in every class; our teachers offer options rather than assumptions. Props are plenty.</p>
+        <div class="classes">
+          <article class="class">
+            <span class="level">Slow · All levels</span>
+            <h3>Sunrise Vinyasa</h3>
+            <p>A gentle, breath-led flow that warms up the spine before the Goan heat arrives. Ends with ten minutes of quiet sitting.</p>
+            <span class="when">Mon, Wed, Fri · 6:45am · 60 min</span>
+          </article>
+          <article class="class">
+            <span class="level">Strong · Some experience</span>
+            <h3>Strength &amp; Mobility</h3>
+            <p>Bodyweight holds, core work and long hip openers. Designed for surfers, cyclists and desk workers who sit too much.</p>
+            <span class="when">Tue, Thu · 7:30am &amp; 6:00pm · 60 min</span>
+          </article>
+          <article class="class">
+            <span class="level">Restful · Everyone</span>
+            <h3>Evening Restore</h3>
+            <p>Bolsters, blankets, dim lights and long holds. You will leave feeling like you had a short holiday.</p>
+            <span class="when">Tue, Thu, Sat · 7:15pm · 75 min</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="wrap">
+        <h2>This week at the shala</h2>
+        <p class="intro">Classes cap at 14 mats. Walk-ins are welcome only if a spot is free — booking ahead is kinder to everyone.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Day</th><th>6:45am</th><th>7:30am</th><th>6:00pm</th><th>7:15pm</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Monday</td><td>Sunrise Vinyasa</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td></tr>
+              <tr><td>Tuesday</td><td class="empty">—</td><td>Strength &amp; Mobility</td><td>Strength &amp; Mobility</td><td>Evening Restore</td></tr>
+              <tr><td>Wednesday</td><td>Sunrise Vinyasa</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td></tr>
+              <tr><td>Thursday</td><td class="empty">—</td><td>Strength &amp; Mobility</td><td>Strength &amp; Mobility</td><td>Evening Restore</td></tr>
+              <tr><td>Friday</td><td>Sunrise Vinyasa</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td></tr>
+              <tr><td>Saturday</td><td class="empty">—</td><td class="empty">—</td><td class="empty">—</td><td>Evening Restore</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="trial">
+      <div class="wrap trial">
+        <div>
+          <h2>Try one class for ₹300</h2>
+          <p class="intro" style="margin-bottom: 0">The trial fee comes off your first class pack if you decide to stay. Cash or UPI at the shala.</p>
+          <ul>
+            <li>Mats, blocks, straps and blankets provided</li>
+            <li>Showers and filtered water on site</li>
+            <li>Four-week packs from ₹2,800 (8 classes)</li>
+            <li>Drop-in rate ₹450 · Restore drop-in ₹500</li>
+          </ul>
+        </div>
+        <form id="trialForm" novalidate>
+          <div class="row">
+            <div>
+              <label for="tname">Name</label>
+              <input id="tname" autocomplete="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="tphone">Phone / WhatsApp</label>
+              <input id="tphone" inputmode="tel" autocomplete="tel" placeholder="+91" required />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="tclass">Class</label>
+              <select id="tclass" required>
+                <option value="">Choose a class</option>
+                <option>Sunrise Vinyasa</option>
+                <option>Strength &amp; Mobility</option>
+                <option>Evening Restore</option>
+              </select>
+            </div>
+            <div>
+              <label for="tdate">Preferred day</label>
+              <input id="tdate" type="date" required />
+            </div>
+          </div>
+          <button class="btn btn-fill" type="submit">Request my trial</button>
+          <p class="msg" id="trialMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Sundial Yoga · Assagao, Goa</span>
+    <span>Open-air shala · Mon to Sat</span>
+  </footer>
+
+  <script>
+    const form = document.getElementById("trialForm");
+    const msg = document.getElementById("trialMsg");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("tname").value.trim();
+      const phone = document.getElementById("tphone").value.trim();
+      const chosen = document.getElementById("tclass").value;
+      const date = document.getElementById("tdate").value;
+      if (name.length < 2) { msg.textContent = "Please tell us your name."; return; }
+      if (phone.replace(/\D/g, "").length < 10) { msg.textContent = "Add a phone number with at least 10 digits so we can confirm."; return; }
+      if (!chosen || !date) { msg.textContent = "Pick a class and a preferred day."; return; }
+      msg.textContent = "See you soon, " + name.split(" ")[0] + "! Hold on " + date + " for " + chosen.replace("&amp;", "&") + " — we will WhatsApp you the exact time and gate directions.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

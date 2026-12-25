@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paws &amp; Patrol — Foster-based pet rescue in Kochi</title>
+  <meta name="description" content="Paws &amp; Patrol rescues and rehomes street dogs and cats in Kochi through foster families. Meet the animals waiting for homes, adopt, foster or donate." />
+  <style>
+    :root { --sky: #dff1fb; --paper: #ffffff; --navy: #132a4a; --blue: #2563eb; --blue-dark: #1a49b5; --sun: #ffd23f; --pink: #ffd9e2; --muted: #53627a; --line: #c9dcec; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--sky); color: var(--navy); font-family: "Trebuchet MS", "Segoe UI", sans-serif; line-height: 1.6; }
+    .wrap { width: min(1100px, 92%); margin: 0 auto; }
+    header { background: var(--paper); border-bottom: 2px solid var(--navy); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+    .paw { width: 30px; height: 30px; background: var(--sun); border: 2px solid var(--navy); border-radius: 50%; display: grid; place-items: center; font-size: .95rem; }
+    nav a { text-decoration: none; color: var(--navy); font-weight: 700; font-size: .9rem; margin-left: 22px; }
+    nav a:hover { color: var(--blue); }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 38px; align-items: center; padding: 62px 0 54px; }
+    .badge { display: inline-block; background: var(--sun); border: 2px solid var(--navy); border-radius: 99px; padding: 5px 13px; font-size: .76rem; font-weight: 800; }
+    h1 { font-size: clamp(2.3rem, 5.4vw, 4.1rem); line-height: 1.03; letter-spacing: -.035em; margin: 16px 0; font-weight: 800; }
+    h1 span { background: var(--sun); padding: 0 8px; border-radius: 10px; border: 2px solid var(--navy); display: inline-block; transform: rotate(-1.5deg); }
+    .hero p { color: var(--muted); font-size: 1.04rem; max-width: 48ch; }
+    .cta { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 12px; border: 2px solid var(--navy); font-weight: 800; font-size: .92rem; text-decoration: none; cursor: pointer; font-family: inherit; color: var(--navy); background: var(--paper); box-shadow: 4px 4px 0 var(--navy); transition: transform .12s ease, box-shadow .12s ease; }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--navy); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--navy); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .duo-card { background: var(--paper); border: 2px solid var(--navy); border-radius: 24px; padding: 26px; box-shadow: 8px 8px 0 var(--blue); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pet-bubble { border: 2px solid var(--navy); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--pink); min-height: 150px; justify-content: flex-end; }
+    .pet-bubble:last-child { background: var(--sun); }
+    .pet-bubble .face { font-size: 2.2rem; line-height: 1; }
+    .pet-bubble strong { font-size: .95rem; }
+    .pet-bubble span { font-size: .8rem; color: var(--muted); }
+    section { padding: 56px 0; border-top: 2px solid var(--navy); }
+    .eyebrow { font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+    h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.03em; line-height: 1.08; }
+    .intro { color: var(--muted); max-width: 56ch; margin: 10px 0 24px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter { font-family: inherit; font-weight: 800; font-size: .84rem; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--navy); background: var(--paper); color: var(--navy); cursor: pointer; }
+    .filter[aria-pressed="true"] { background: var(--navy); color: #fff; }
+    .pets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pet-card { background: var(--paper); border: 2px solid var(--navy); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .pet-card[hidden] { display: none; }
+    .avatar { height: 120px; border-radius: 14px; border: 2px solid var(--navy); display: grid; place-items: center; font-size: 3rem; }
+    .c1 { background: var(--pink); }
+    .c2 { background: var(--sun); }
+    .c3 { background: #cdeccf; }
+    .c4 { background: #d9e4ff; }
+    .c5 { background: #ffe3c2; }
+    .c6 { background: #e6d8ff; }
+    .pet-card h3 { font-size: 1.12rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pet-card h3 em { font-style: normal; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; background: var(--sky); border: 1.5px solid var(--navy); border-radius: 99px; padding: 3px 8px; white-space: nowrap; }
+    .pet-card p { font-size: .88rem; color: var(--muted); flex: 1; }
+    .pet-card .meta { font-size: .78rem; font-weight: 700; color: var(--blue); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step { background: var(--paper); border: 2px solid var(--navy); border-radius: 16px; padding: 20px; }
+    .step b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); border: 2px solid var(--navy); margin-bottom: 10px; }
+    .step h3 { font-size: 1rem; margin-bottom: 4px; }
+    .step p { font-size: .85rem; color: var(--muted); }
+    .help { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .help-card { background: var(--navy); color: #fff; border-radius: 22px; padding: 28px; }
+    .help-card.sun { background: var(--sun); color: var(--navy); border: 2px solid var(--navy); }
+    .help-card h3 { font-size: 1.35rem; margin-bottom: 6px; letter-spacing: -.02em; }
+    .help-card p { font-size: .92rem; opacity: .9; margin-bottom: 16px; }
+    .help-card .btn { box-shadow: none; }
+    .help-card.sun .btn { background: var(--navy); color: #fff; }
+    footer { border-top: 2px solid var(--navy); padding: 24px 0 38px; font-size: .84rem; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 880px) {
+      .hero, .help { grid-template-columns: 1fr; }
+      .pets { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      nav a { margin-left: 14px; font-size: .82rem; }
+    }
+    @media (max-width: 560px) {
+      nav a:not(.keep) { display: none; }
+      .pets, .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><span class="paw" aria-hidden="true">🐾</span>Paws &amp; Patrol</a>
+      <nav aria-label="Main">
+        <a href="#adopt">Adopt</a>
+        <a href="#how">How it works</a>
+        <a href="#help" class="keep">Help out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <span class="badge">Foster-based rescue · Kochi</span>
+        <h1>Every street pup deserves a <span>soft bed.</span></h1>
+        <p>We are a volunteer-run rescue with no kennel. Every dog and cat we save lives with a foster family until we find their people. Right now, nine of them are waiting.</p>
+        <div class="cta">
+          <a class="btn btn-blue" href="#adopt">Meet the animals</a>
+          <a class="btn" href="#help">Foster or donate</a>
+        </div>
+      </div>
+      <div class="duo-card" aria-label="Illustration of two rescued pets">
+        <div class="pet-bubble"><span class="face" aria-hidden="true">🐕</span><strong>Chappathi</strong><span>3 yrs · Indie · Loves biscuits</span></div>
+        <div class="pet-bubble"><span class="face" aria-hidden="true">🐈</span><strong>Molly</strong><span>1 yr · Calico · Professional napper</span></div>
+      </div>
+    </div>
+
+    <section id="adopt">
+      <div class="wrap">
+        <p class="eyebrow">Up for adoption</p>
+        <h2>Meet your new flatmate</h2>
+        <p class="intro">Every animal is vaccinated, sterilised and health-checked before adoption. Adoption is free; a home check and a follow-up call are not.</p>
+        <div class="filters" role="group" aria-label="Filter animals">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="dog" aria-pressed="false">Dogs</button>
+          <button class="filter" type="button" data-filter="cat" aria-pressed="false">Cats</button>
+        </div>
+        <div class="pets" id="pets">
+          <article class="pet-card" data-kind="dog"><div class="avatar c1" aria-hidden="true">🐕</div><h3>Chappathi <em>Dog</em></h3><p>Found near a tea shop in Fort Kochi. Knows "sit", believes every lap is his.</p><span class="meta">3 years · 16kg · Great with kids</span></article>
+          <article class="pet-card" data-kind="cat"><div class="avatar c2" aria-hidden="true">🐈</div><h3>Molly <em>Cat</em></h3><p>Calico with a loud purr. Tolerates other cats, ignores dogs entirely.</p><span class="meta">1 year · Litter trained</span></article>
+          <article class="pet-card" data-kind="dog"><div class="avatar c3" aria-hidden="true">🐕‍🦺</div><h3>Idli <em>Dog</em></h3><p>Shy for the first ten minutes, then follows you to the kitchen forever.</p><span class="meta">8 months · 9kg · Needs a quiet home</span></article>
+          <article class="pet-card" data-kind="cat"><div class="avatar c4" aria-hidden="true">🐈‍⬛</div><h3>Kunjappu <em>Cat</em></h3><p>Black Bombay mix with yellow eyes and zero interest in your opinions.</p><span class="meta">2 years · Independent · Indoors only</span></article>
+          <article class="pet-card" data-kind="dog"><div class="avatar c5" aria-hidden="true">🐕</div><h3>Pazham <em>Dog</em></h3><p>Older gentleman who walks beautifully on a leash and naps through meetings.</p><span class="meta">6 years · 20kg · Very calm</span></article>
+          <article class="pet-card" data-kind="dog"><div class="avatar c6" aria-hidden="true">🐩</div><h3>Cutlet <em>Dog</em></h3><p>Bounding ball of joy. Needs a garden or a family who jogs.</p><span class="meta">1.5 years · 13kg · High energy</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <p class="eyebrow">No surprises</p>
+        <h2>How adoption works</h2>
+        <p class="intro">It takes about a week from first message to bringing your animal home.</p>
+        <div class="steps">
+          <div class="step"><b>1</b><h3>Say hello</h3><p>Message us about the animal you clicked with. We will share their full vet record.</p></div>
+          <div class="step"><b>2</b><h3>Meet up</h3><p>A short visit with the foster family, usually at their home or a nearby park.</p></div>
+          <div class="step"><b>3</b><h3>Home check</h3><p>A volunteer drops by for ten minutes to talk about gates, balconies and diet.</p></div>
+          <div class="step"><b>4</b><h3>Gotcha day</h3><p>We bring the animal, food for the first month and our phone number for life.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="help">
+      <div class="wrap">
+        <p class="eyebrow">Can't adopt right now?</p>
+        <h2>Two other ways to help</h2>
+        <p class="intro">Fostering frees a spot on the street; a monthly donation keeps the vet bills paid.</p>
+        <div class="help">
+          <div class="help-card">
+            <h3>Foster for two weeks</h3>
+            <p>We cover food, vet visits and a crate. You provide a corner of your home and a few photos for our adoption page.</p>
+            <a class="btn btn-blue" href="mailto:foster@pawsandpatrol.example">Apply to foster</a>
+          </div>
+          <div class="help-card sun">
+            <h3>Give ₹500 a month</h3>
+            <p>₹500 covers one vaccination and a week of food for a rescue. Cancel anytime, receipts sent monthly.</p>
+            <a class="btn" href="mailto:give@pawsandpatrol.example">Set up a monthly gift</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Paws &amp; Patrol Rescue · Kochi</span>
+    <span>Foster homes across Ernakulam · 9 animals waiting</span>
+  </footer>
+
+  <script>
+    const filters = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".pet-card");
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        filters.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        const kind = button.dataset.filter;
+        cards.forEach((card) => {
+          card.hidden = kind !== "all" && card.dataset.kind !== kind;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

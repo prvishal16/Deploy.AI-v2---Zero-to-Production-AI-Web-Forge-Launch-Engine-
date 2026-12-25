@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dist-ssr/
+.env
+.env.*
+!.env.example
+!.env.sample
+*.log
+npm-debug.log*
+.DS_Store
+coverage/
+test-results/
+.playwright/
+# template project scratch
+Backend/templates/**/node_modules/
+Backend/templates/**/.venv/
+Backend/templates/**/__pycache__/
+Backend/templates/**/target/
+Backend/templates/**/.pytest_cache/
+Backend/templates/**/.next/

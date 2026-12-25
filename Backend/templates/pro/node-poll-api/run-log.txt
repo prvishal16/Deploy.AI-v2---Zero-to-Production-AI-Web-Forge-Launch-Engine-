@@ -1,0 +1,23 @@
+Recorded run · 2026-12-24
+Node v26.1.0 · Express 5 · PORT 4106
+Commands: cd node-poll-api && npm install && npm start   (server: chai-poll-api listening on http://localhost:4106)
+
+> GET /health
+< 200 {"ok":true,"service":"chai-poll-api"}
+
+> POST /api/polls {"question":"Which day works for the demo?","options":["Tuesday","Thursday","Friday"]}
+< 201 {"id":"poll_3","question":"Which day works for the demo?","open":true,"endsOn":null,"totalVotes":0,"options":[{"id":"o1","text":"Tuesday","votes":0,"percent":0},{"id":"o2","text":"Thursday","votes":0,"percent":0},{"id":"o3","text":"Friday","votes":0,"percent":0}]}
+
+> POST /api/polls/poll_3/votes {"optionId":"o2","voterId":"v_meera"}
+< 201 {"id":"poll_3","question":"Which day works for the demo?","open":true,"endsOn":null,"totalVotes":1,"options":[{"id":"o1","text":"Tuesday","votes":0,"percent":0},{"id":"o2","text":"Thursday","votes":1,"percent":100},{"id":"o3","text":"Friday","votes":0,"percent":0}]}
+
+> POST /api/polls/poll_3/votes {"optionId":"o1","voterId":"v_meera"}
+< 409 {"error":"This voter has already voted in this poll"}
+
+> GET /api/polls/poll_3
+< 200 {"id":"poll_3","question":"Which day works for the demo?","open":true,"endsOn":null,"totalVotes":1,"options":[{"id":"o1","text":"Tuesday","votes":0,"percent":0},{"id":"o2","text":"Thursday","votes":1,"percent":100},{"id":"o3","text":"Friday","votes":0,"percent":0}]}
+
+> POST /api/polls/poll_3/close
+< 200 {"id":"poll_3","question":"Which day works for the demo?","open":false,"endsOn":null,"totalVotes":1,"options":[{"id":"o1","text":"Tuesday","votes":0,"percent":0},{"id":"o2","text":"Thursday","votes":1,"percent":100},{"id":"o3","text":"Friday","votes":0,"percent":0}]}
+
+Server stopped cleanly after recording.

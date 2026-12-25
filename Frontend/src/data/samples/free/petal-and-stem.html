@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petal &amp; Stem — Thoughtful florist studio in Pune</title>
+  <meta name="description" content="Petal &amp; Stem makes seasonal, garden-style bouquets in Pune. Same-day delivery, workshop-style arrangement, and flowers that actually smell like flowers." />
+  <style>
+    :root { --blush: #fdf3f0; --paper: #fffaf8; --rose: #c2597a; --rose-dark: #9d3f61; --green: #1f3d2b; --leaf: #4d7c5f; --line: #efd9d3; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; background: var(--blush); color: var(--green); line-height: 1.65; }
+    .wrap { width: min(1080px, 92%); margin: 0 auto; }
+    header { padding: 22px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: Georgia, serif; font-size: 1.5rem; font-style: italic; color: var(--green); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .bloom { width: 26px; height: 26px; position: relative; flex: none; }
+    .bloom i { position: absolute; inset: 0; border-radius: 50% 50% 50% 0; background: var(--rose); opacity: .85; }
+    .bloom i:nth-child(2) { transform: rotate(90deg); background: #e59ab1; }
+    .bloom i:nth-child(3) { transform: rotate(180deg); background: var(--rose-dark); }
+    .bloom i:nth-child(4) { transform: rotate(270deg); background: #f1b7c6; }
+    nav a { text-decoration: none; color: var(--green); font-weight: 600; font-size: .92rem; margin-left: 24px; }
+    nav a:hover { color: var(--rose); }
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 46px; align-items: center; padding: 46px 0 72px; }
+    .kicker { text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; font-weight: 700; color: var(--rose); }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 5.4vw, 4.2rem); line-height: 1.06; margin: 14px 0 18px; }
+    h1 em { color: var(--rose); }
+    .hero p { color: #41604d; max-width: 48ch; }
+    .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 13px 24px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .92rem; border: 2px solid var(--green); }
+    .btn-fill { background: var(--green); color: #fffaf8; }
+    .btn-line { color: var(--green); }
+    .arrangement { background: var(--paper); border-radius: 30px 30px 30px 120px; border: 1.5px solid var(--line); padding: 36px 30px 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; min-height: 380px; }
+    .stem { position: relative; height: 210px; display: flex; align-items: flex-end; justify-content: center; }
+    .stem::before { content: ""; position: absolute; bottom: 0; width: 6px; height: 130px; border-radius: 4px; background: var(--leaf); }
+    .head { width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--rose) 72%); box-shadow: inset 0 0 0 10px rgba(255, 255, 255, .28); position: relative; z-index: 1; margin-bottom: 96px; }
+    .stem:nth-child(2) .head { background: radial-gradient(circle at 35% 35%, #fff6ee, #e9a23b 74%); height: 110px; width: 110px; margin-bottom: 140px; }
+    .stem:nth-child(3) .head { background: radial-gradient(circle at 35% 35%, #fff, #e59ab1 72%); }
+    .arrangement-label { grid-column: 1 / -1; text-align: center; font-size: .82rem; color: #6d7469; padding-top: 8px; border-top: 1px dashed var(--line); }
+    section { padding: 62px 0; border-top: 1px solid var(--line); }
+    h2 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 10px; }
+    .sub { color: #5d6f61; max-width: 54ch; margin-bottom: 30px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .card .swatch { height: 8px; width: 54px; border-radius: 99px; background: var(--rose); }
+    .card:nth-child(2) .swatch { background: #e9a23b; }
+    .card:nth-child(3) .swatch { background: var(--leaf); }
+    .card h3 { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 400; }
+    .card .price { font-weight: 700; color: var(--rose-dark); }
+    .card p { font-size: .93rem; color: #55655a; flex: 1; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+    .step { padding: 4px 0; }
+    .step::before { counter-increment: step; content: "0" counter(step); font-family: Georgia, serif; font-size: 2.2rem; color: var(--rose); display: block; margin-bottom: 6px; }
+    .step h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .step p { font-size: .92rem; color: #55655a; }
+    .order { display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: start; }
+    form { background: var(--paper); border: 1.5px solid var(--line); border-radius: 26px; padding: 28px; display: grid; gap: 16px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; display: block; margin-bottom: 6px; color: #41554a; }
+    input, select, textarea { width: 100%; font: inherit; font-size: .95rem; padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--green); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--rose); outline-offset: 1px; border-color: transparent; }
+    .error { color: #a13030; font-size: .8rem; margin-top: 5px; min-height: 1em; }
+    button { font: inherit; cursor: pointer; }
+    button.btn { width: 100%; background: var(--rose); border-color: var(--rose); color: #fff; }
+    button.btn:hover { background: var(--rose-dark); }
+    .success { display: none; background: #eaf3ec; border: 1.5px solid var(--leaf); color: var(--green); border-radius: 16px; padding: 16px; font-size: .92rem; }
+    .success.show { display: block; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: .85rem; color: #617266; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 860px) {
+      .hero, .order { grid-template-columns: 1fr; }
+      .cards, .steps { grid-template-columns: 1fr; }
+      .arrangement { max-width: 440px; }
+      nav a { margin-left: 14px; font-size: .84rem; }
+    }
+    @media (max-width: 560px) {
+      nav a:not(.nav-cta) { display: none; }
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><span class="bloom" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Petal &amp; Stem</a>
+      <nav aria-label="Main">
+        <a href="#bouquets">Bouquets</a>
+        <a href="#process">How it works</a>
+        <a href="#order" class="nav-cta">Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <p class="kicker">Florist studio · Pune</p>
+        <h1>Flowers that look like they were <em>picked this morning.</em></h1>
+        <p>Because they were. We arrange seasonal, garden-style bouquets in small batches and deliver them across Pune the same day, wrapped in paper and tied with twine.</p>
+        <div class="cta">
+          <a class="btn btn-fill" href="#order">Order a bouquet</a>
+          <a class="btn btn-line" href="#bouquets">Browse styles</a>
+        </div>
+      </div>
+      <div class="arrangement" role="img" aria-label="Illustration of three seasonal flowers in a studio arrangement">
+        <div class="stem"><div class="head"></div></div>
+        <div class="stem"><div class="head"></div></div>
+        <div class="stem"><div class="head"></div></div>
+        <p class="arrangement-label">This week: ranunculus, marigold, garden roses</p>
+      </div>
+    </div>
+
+    <section id="bouquets">
+      <div class="wrap">
+        <h2>Choose a mood</h2>
+        <p class="sub">Every bouquet is made to order with what is freshest at the market that week. Colours may vary, the joy will not.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="swatch" aria-hidden="true"></span>
+            <h3>The Market Morning</h3>
+            <span class="price">from ₹1,250</span>
+            <p>Marigolds, cosmos, and whatever the flower market whispered about at dawn. Bright, generous, a little wild.</p>
+          </article>
+          <article class="card">
+            <span class="swatch" aria-hidden="true"></span>
+            <h3>Soft Light</h3>
+            <span class="price">from ₹1,650</span>
+            <p>Blush roses, lisianthus, and eucalyptus. For apologies, thank-yous, and quiet anniversaries.</p>
+          </article>
+          <article class="card">
+            <span class="swatch" aria-hidden="true"></span>
+            <h3>The Big Yes</h3>
+            <span class="price">from ₹3,200</span>
+            <p>A floor-length arrangement for proposals, openings and other loud occasions. Delivery and setup included.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="sub">No subscriptions you forgot to cancel. Just flowers, when you want them.</p>
+        <div class="steps">
+          <div class="step"><h3>Tell us the occasion</h3><p>Pick a style, a budget and a date. Add a note if you would like a handwritten card.</p></div>
+          <div class="step"><h3>We shop the market</h3><p>Our florists go to the market at 5am on delivery day and choose stems at their peak.</p></div>
+          <div class="step"><h3>Delivered fresh</h3><p>Same-day delivery within Pune city limits. We send a photo before the bouquet leaves the studio.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="wrap order">
+        <div>
+          <h2>Order a bouquet</h2>
+          <p class="sub" style="margin-bottom: 14px">Fill this in and we will confirm on WhatsApp within an hour. Same-day orders close at 1pm.</p>
+          <p style="font-size: .92rem; color: #55655a">Delivery across Pune · Studio pickup in Koregaon Park, Wednesday to Sunday.</p>
+        </div>
+        <form id="orderForm" novalidate>
+          <div class="row">
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" autocomplete="name" placeholder="Aarav Mehta" required />
+              <p class="error" id="nameError"></p>
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required />
+              <p class="error" id="phoneError"></p>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="style">Bouquet style</label>
+              <select id="style" name="style" required>
+                <option value="">Choose one</option>
+                <option>Market Morning — ₹1,250</option>
+                <option>Soft Light — ₹1,650</option>
+                <option>The Big Yes — ₹3,200</option>
+              </select>
+              <p class="error" id="styleError"></p>
+            </div>
+            <div>
+              <label for="date">Delivery date</label>
+              <input id="date" name="date" type="date" required />
+              <p class="error" id="dateError"></p>
+            </div>
+          </div>
+          <div>
+            <label for="note">Card message (optional)</label>
+            <textarea id="note" name="note" rows="3" placeholder="Happy birthday, Amma. The flowers are almost as lovely as you."></textarea>
+          </div>
+          <button class="btn" type="submit">Request this bouquet</button>
+          <p class="success" id="success" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; width: 100%">
+      <span>© 2026 Petal &amp; Stem, Koregaon Park, Pune</span>
+      <span>hello@petalandstem.example · +91 20 0000 0000</span>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("orderForm");
+    const success = document.getElementById("success");
+
+    function setError(id, message) {
+      document.getElementById(id + "Error").textContent = message;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = form.name.value.trim();
+      const phone = form.phone.value.replace(/\D/g, "");
+      const style = form.style.value;
+      const date = form.date.value;
+      let ok = true;
+
+      setError("name", ""); setError("phone", ""); setError("style", ""); setError("date", "");
+      success.classList.remove("show");
+
+      if (name.length < 2) { setError("name", "Please tell us who the bouquet is for."); ok = false; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { setError("phone", "Enter a 10-digit Indian mobile number."); ok = false; }
+      if (!style) { setError("style", "Pick a bouquet style."); ok = false; }
+      if (!date) { setError("date", "Choose a delivery date."); ok = false; }
+
+      if (!ok) return;
+      success.textContent = "Thank you, " + name.split(" ")[0] + "! Your request for " + style.split(" —")[0] + " on " + date + " is noted. We will confirm on WhatsApp shortly.";
+      success.classList.add("show");
+      form.reset();
+    });
+  </script>
+</body>
+</html>

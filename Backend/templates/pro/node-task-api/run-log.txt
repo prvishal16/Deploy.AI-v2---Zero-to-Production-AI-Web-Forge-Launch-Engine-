@@ -1,0 +1,26 @@
+Recorded run · 2026-12-24
+Node v26.1.0 · Express 5 · PORT 4101
+Commands: cd node-task-api && npm install && npm start   (server: trailmark-task-api listening on http://localhost:4101)
+
+> GET /health
+< 200 {"ok":true,"service":"trailmark-task-api"}
+
+> GET /api/tasks?status=open
+< 200 {"tasks":[{"id":1,"title":"Buy filter coffee","done":false,"priority":"medium","createdAt":"2026-12-20T08:15:00.000Z"},{"id":3,"title":"Send rent receipt to accountant","done":false,"priority":"high","createdAt":"2026-12-22T17:05:00.000Z"}],"count":2}
+
+> POST /api/tasks {"title":"Book cab to airport","priority":"high"}
+< 201 {"id":4,"title":"Book cab to airport","done":false,"priority":"high","createdAt":"2026-12-24T13:08:47.968Z"}
+
+> PATCH /api/tasks/4 {"done":true}
+< 200 {"id":4,"title":"Book cab to airport","done":true,"priority":"high","createdAt":"2026-12-24T13:08:47.968Z"}
+
+> POST /api/tasks {"title":"x"}
+< 400 {"error":"title must be 2-120 characters"}
+
+> DELETE /api/tasks/2
+< 204 (no content)
+
+> GET /api/tasks?status=done
+< 200 {"tasks":[{"id":4,"title":"Book cab to airport","done":true,"priority":"high","createdAt":"2026-12-24T13:08:47.968Z"}],"count":1}
+
+Server stopped cleanly after recording.

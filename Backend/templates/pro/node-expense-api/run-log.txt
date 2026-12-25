@@ -1,0 +1,17 @@
+Recorded run · 2026-12-24
+Node v26.1.0 · Express 5 · PORT 4103
+Commands: cd node-expense-api && npm install && npm start   (server: khata-expense-api listening on http://localhost:4103)
+
+> GET /health
+< 200 {"ok":true,"service":"khata-expense-api"}
+
+> POST /api/expenses {"title":"Auto to office","amount":180,"category":"transport","date":"2026-12-24"}
+< 201 {"id":5,"title":"Auto to office","amount":180,"category":"transport","date":"2026-12-24"}
+
+> GET /api/summary?month=2026-12
+< 200 {"month":"2026-12","total":4450,"count":5,"byCategory":{"food":1930,"utilities":1840,"transport":680},"budget":25000,"remaining":20550,"overBudget":false,"percentUsed":18}
+
+> POST /api/expenses {"title":"Impossible date","amount":100,"category":"other","date":"2026-02-31"}
+< 400 {"error":"date must be a real calendar date in YYYY-MM-DD form"}
+
+Server stopped cleanly after recording.

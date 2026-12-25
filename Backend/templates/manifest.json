@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "updated": "2026-12-24",
+  "free": [
+    {
+      "id": "brewhaus-coffee",
+      "title": "Brewhaus Coffee",
+      "description": "Single-page site for a small-batch coffee roastery with a tabbed menu, story and visit hours.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "food",
+        "cafe",
+        "menu",
+        "one-page"
+      ],
+      "accent": "#c47a2b",
+      "dir": "free/brewhaus-coffee",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/brewhaus-coffee/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "petal-and-stem",
+      "title": "Petal & Stem",
+      "description": "Florist studio one-pager with bouquet cards, a three-step process and a validated order form.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "flower shop",
+        "order form",
+        "local business"
+      ],
+      "accent": "#c2597a",
+      "dir": "free/petal-and-stem",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/petal-and-stem/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "nightshift-barber",
+      "title": "Nightshift Barber Co.",
+      "description": "Late-night barbershop site with a price list, crew cards and a chair booking form.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "barber",
+        "dark",
+        "booking",
+        "services"
+      ],
+      "accent": "#e0a33e",
+      "dir": "free/nightshift-barber",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/nightshift-barber/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "trailmark-outdoors",
+      "title": "Trailmark Outdoors",
+      "description": "Trekking gear shop landing page with product cards, a cycling review slider and newsletter signup.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "outdoors",
+        "ecommerce",
+        "products",
+        "carousel"
+      ],
+      "accent": "#e0662a",
+      "dir": "free/trailmark-outdoors",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/trailmark-outdoors/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "lumen-studio",
+      "title": "Lumen Studio",
+      "description": "Photographer portfolio with a filterable grid, accessible lightbox dialog and session packages.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "portfolio",
+        "photography",
+        "gallery",
+        "lightbox"
+      ],
+      "accent": "#3d5afe",
+      "dir": "free/lumen-studio",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/lumen-studio/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "adas-kitchen",
+      "title": "Ada's Kitchen",
+      "description": "Home-style cloud kitchen with a day-by-day menu switcher, tiffin packs and a live order form total.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "restaurant",
+        "menu",
+        "order form",
+        "tiffin"
+      ],
+      "accent": "#c53030",
+      "dir": "free/adas-kitchen",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/adas-kitchen/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "saffron-thread",
+      "title": "Saffron Thread",
+      "description": "Handloom saree store editorial page with collections, buying notes and store hours.",
+      "kind": "single-page",
+      "stack": "HTML · CSS",
+      "tags": [
+        "retail",
+        "handloom",
+        "editorial",
+        "heritage"
+      ],
+      "accent": "#6e1b2c",
+      "dir": "free/saffron-thread",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/saffron-thread/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "node-and-quill",
+      "title": "Node & Quill",
+      "description": "Independent bookshop site with staff picks, a filterable events list and an RSVP form.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "bookshop",
+        "events",
+        "community",
+        "rsvp"
+      ],
+      "accent": "#0f4c50",
+      "dir": "free/node-and-quill",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/node-and-quill/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "paws-and-patrol",
+      "title": "Paws & Patrol",
+      "description": "Pet rescue landing page with an adoptable animals grid, filter pills and adoption steps.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "nonprofit",
+        "animal rescue",
+        "adoption",
+        "filters"
+      ],
+      "accent": "#2563eb",
+      "dir": "free/paws-and-patrol",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/paws-and-patrol/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "sundial-yoga",
+      "title": "Sundial Yoga",
+      "description": "Yoga studio site with class cards, a weekly timetable and a trial class request form.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "wellness",
+        "studio",
+        "timetable",
+        "booking"
+      ],
+      "accent": "#2f4a34",
+      "dir": "free/sundial-yoga",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/sundial-yoga/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "voltcharge",
+      "title": "VoltCharge",
+      "description": "EV charging network landing page with live station list and an interactive savings calculator.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "ev",
+        "calculator",
+        "dashboard",
+        "energy"
+      ],
+      "accent": "#c6ff3d",
+      "dir": "free/voltcharge",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/voltcharge/index.html",
+      "screenshot": "screenshot.png"
+    },
+    {
+      "id": "ravi-and-co",
+      "title": "Ravi & Co.",
+      "description": "Boutique law chamber site with expandable practice areas, team profiles and a consultation form.",
+      "kind": "single-page",
+      "stack": "HTML · CSS · JS",
+      "tags": [
+        "legal",
+        "professional services",
+        "accordion",
+        "consultation"
+      ],
+      "accent": "#b68a3c",
+      "dir": "free/ravi-and-co",
+      "entry": "index.html",
+      "files": [
+        "index.html"
+      ],
+      "html": "free/ravi-and-co/index.html",
+      "screenshot": "screenshot.png"
+    }
+  ],
+  "pro": [
+    {
+      "id": "node-task-api",
+      "title": "Trailmark Task API",
+      "description": "Express REST API for a personal task list with filters, priorities and validation.",
+      "kind": "multi-file",
+      "stack": "Node.js ? Express",
+      "tags": [
+        "api",
+        "tasks",
+        "rest",
+        "express"
+      ],
+      "accent": "#e0662a",
+      "dir": "pro/node-task-api",
+      "entry": "src/server.js",
+      "files": [
+        ".env.example",
+        "README.md",
+        "package.json",
+        "src/app.js",
+        "src/server.js",
+        "src/store.js"
+      ],
+      "runLog": "run-log.txt"
+    },
+    {
+      "id": "node-bookmarks-api",
+      "title": "Stacks Bookmarks API",
+      "description": "Bookmark saver with tag filters, keyword search and JSON file persistence.",
+      "kind": "multi-file",
+      "stack": "Node.js ? Express",
+      "tags": [
+        "api",
+        "bookmarks",
+        "json-store",
+        "express"
+      ],
+      "accent": "#0f4c50",
+      "dir": "pro/node-bookmarks-api",
+      "entry": "src/server.js",
+      "files": [
+        ".env.example",
+        "README.md",
+        "package.json",
+        "src/app.js",
+        "src/server.js",
+        "src/storage.js"
+      ],
+      "runLog": "run-log.txt"
+    },
+    {
+      "id": "node-expense-api",
+      "title": "Khata Expense API",
+      "description": "Expense tracker with monthly category summaries and budget warnings.",
+      "kind": "multi-file",
+      "stack": "Node.js ? Express",
+      "tags": [
+        "api",
+        "expenses",
+        "budget",
+        "express"
+      ],
+      "accent": "#c4552d",
+      "dir": "pro/node-expense-api",
+      "entry": "src/server.js",
+      "files": [
+        ".env.example",
+        "README.md",
+        "package.json",
+        "src/app.js",
+        "src/server.js",
+        "src/store.js"
+      ],
+      "runLog": "run-log.txt"
+    },
+    {
+      "id": "node-library-api",
+      "title": "Granthalaya Library API",
+      "description": "Library catalogue with members, loans, due dates and borrowing rules.",
+      "kind": "multi-file",
+      "stack": "Node.js ? Express",
+      "tags": [
+        "api",
+        "library",
+        "loans",
+        "express"
+      ],
+      "accent": "#b68a3c",
+      "dir": "pro/node-library-api",
+      "entry": "src/server.js",
+      "files": [
+        ".env.example",
+        "README.md",
+        "package.json",
+        "src/app.js",
+        "src/server.js",
+        "src/store.js"
+      ],
+      "runLog": "run-log.txt"
+    },
+    {
+      "id": "node-leads-crm-api",
+      "title": "Pipeline Leads API",
+      "description": "Mini CRM for leads with stages, notes and win-rate funnel stats.",
+      "kind": "multi-file",
+      "stack": "Node.js ? Express",
+      "tags": [
+        "api",
+        "crm",
+        "leads",
+        "express"
+      ],
+      "accent": "#2563eb",
+      "dir": "pro/node-leads-crm-api",
+      "entry": "src/server.js",
+      "files": [
+        ".env.example",
+        "README.md",
+        "package.json",
+        "src/app.js",
+        "src/server.js",
+        "src/store.js"
+      ],
+      "runLog": "run-log.txt"
+    },
+    {
+      "id": "node-poll-api",
+      "title": "Chai Poll API",
+      "description": "Poll API with single-choice voting, duplicate-voter protection and live percentages.",
+      "kind": "multi-file",
+      "stack": "Node.js ? Express",
+      "tags": [
+        "api",
+        "polls",
+        "voting",
+        "express"
+      ],
+      "accent": "#3d5afe",
+      "dir": "pro/node-poll-api",
+      "entry": "src/server.js",
+      "files": [
+        ".env.example",
+        "README.md",
+        "package.json",
+        "src/app.js",
+        "src/server.js",
+        "src/store.js"
+      ],
+      "runLog": "run-log.txt"
+    }
+  ]
+}

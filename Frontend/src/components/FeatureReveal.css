@@ -1,0 +1,15 @@
+/* Hidden until the page has loaded and .fr-go is added.
+   Durations match LINE, WORD_FADE and BODY in FeatureReveal.jsx. */
+.fr-line, .fr-word, .fr-body { opacity: 0; }
+.fr-go .fr-line { animation: fr-show 0.4s ease-in-out forwards; }
+.fr-go .fr-word { animation: fr-show 0.6s ease-in-out forwards; }
+.fr-go .fr-body { animation: fr-show 1.5s ease-in-out forwards; }
+
+/* !important beats the site-wide reduced-motion rule, which would make these fades instant. */
+@media (prefers-reduced-motion: reduce) {
+  .fr-go .fr-line { animation-duration: 0.4s !important; }
+  .fr-go .fr-word { animation-duration: 0.6s !important; }
+  .fr-go .fr-body { animation-duration: 1.5s !important; }
+}
+
+@keyframes fr-show { to { opacity: 1; } }

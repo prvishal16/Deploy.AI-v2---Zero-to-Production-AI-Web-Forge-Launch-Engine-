@@ -1,0 +1,23 @@
+Recorded run · 2026-12-24
+Node v26.1.0 · Express 5 · PORT 4105
+Commands: cd node-leads-crm-api && npm install && npm start   (server: pipeline-leads-api listening on http://localhost:4105)
+
+> GET /health
+< 200 {"ok":true,"service":"pipeline-leads-api"}
+
+> POST /api/leads {"name":"Ada Kitchen","contact":"ada@adaskitchen.example","source":"referral","value":22000}
+< 201 {"id":5,"name":"Ada Kitchen","contact":"ada@adaskitchen.example","source":"referral","stage":"new","value":22000,"notes":[],"updatedAt":"2026-12-24T13:08:50.754Z"}
+
+> POST /api/leads/5/stage {"stage":"contacted"}
+< 200 {"id":5,"name":"Ada Kitchen","contact":"ada@adaskitchen.example","source":"referral","stage":"contacted","value":22000,"notes":[],"updatedAt":"2026-12-24T13:08:50.757Z"}
+
+> POST /api/leads/5/notes {"text":"Wants a menu shoot before Pongal"}
+< 201 {"id":5,"name":"Ada Kitchen","contact":"ada@adaskitchen.example","source":"referral","stage":"contacted","value":22000,"notes":["Wants a menu shoot before Pongal"],"updatedAt":"2026-12-24T13:08:50.760Z"}
+
+> GET /api/stats
+< 200 {"totalLeads":5,"pipelineValue":152000,"wonValue":45000,"winRate":100,"byStage":{"new":{"count":1,"value":90000},"contacted":{"count":2,"value":34000},"proposal":{"count":1,"value":28000},"won":{"count":1,"value":45000},"lost":{"count":0,"value":0}}}
+
+> POST /api/leads {"name":"X","contact":"not-an-email"}
+< 400 {"error":"name must be 2-80 characters"}
+
+Server stopped cleanly after recording.

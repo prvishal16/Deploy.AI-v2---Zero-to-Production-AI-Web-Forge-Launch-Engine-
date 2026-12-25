@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi &amp; Co. — Advocates &amp; legal consultants, Bengaluru</title>
+  <meta name="description" content="Ravi &amp; Co. is a boutique law chamber in Bengaluru focused on technology contracts, property due diligence, employment advisory and dispute resolution." />
+  <style>
+    :root { --cream: #f7f3ea; --paper: #fffdf8; --ink: #182238; --navy: #14264a; --gold: #b68a3c; --muted: #5d6474; --line: #ded5c4; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.65; }
+    .wrap { width: min(1060px, 92%); margin: 0 auto; }
+    header { background: var(--navy); color: var(--cream); }
+    .topline { border-bottom: 1px solid rgba(255, 255, 255, .14); font-family: system-ui, sans-serif; font-size: .76rem; letter-spacing: .04em; color: #c8cfdd; }
+    .topline .wrap { display: flex; justify-content: space-between; padding: 8px 0; gap: 10px; flex-wrap: wrap; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); }
+    .seal { width: 36px; height: 36px; border: 1.5px solid var(--gold); display: grid; place-items: center; font-size: .9rem; color: var(--gold); letter-spacing: .04em; }
+    .brand strong { font-size: 1.3rem; letter-spacing: .02em; font-weight: 400; display: block; line-height: 1.1; }
+    .brand small { font-family: system-ui, sans-serif; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: #b9c1d3; }
+    nav a { color: var(--cream); text-decoration: none; font-family: system-ui, sans-serif; font-size: .86rem; font-weight: 500; margin-left: 24px; }
+    nav a:hover { color: var(--gold); }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; padding: 70px 0 60px; }
+    .tagline { font-family: system-ui, sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+    h1 { font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.7rem); line-height: 1.1; margin: 14px 0 18px; color: var(--navy); }
+    .hero p { color: var(--muted); max-width: 48ch; font-size: 1.04rem; }
+    .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .btn { font-family: system-ui, sans-serif; font-size: .86rem; font-weight: 600; padding: 13px 22px; display: inline-block; text-decoration: none; border: 1.5px solid var(--navy); }
+    .btn-fill { background: var(--navy); color: var(--cream); }
+    .btn-fill:hover { background: #0c1a36; }
+    .btn-line { color: var(--navy); }
+    .creed { background: var(--paper); border: 1.5px solid var(--ink); padding: 28px; box-shadow: 8px 8px 0 var(--gold); }
+    .creed h2 { font-size: 1.25rem; font-weight: 400; color: var(--navy); margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .creed ol { padding-left: 20px; color: var(--muted); font-size: .95rem; display: grid; gap: 10px; }
+    section { padding: 58px 0; border-top: 1px solid var(--line); }
+    .eyebrow { font-family: system-ui, sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    h2.title { font-weight: 400; font-size: clamp(1.8rem, 3.2vw, 2.5rem); color: var(--navy); margin-bottom: 8px; }
+    .intro { color: var(--muted); max-width: 56ch; margin-bottom: 26px; }
+    .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+    details { background: var(--paper); border: 1px solid var(--line); padding: 0 20px; }
+    details[open] { border-color: var(--gold); }
+    summary { list-style: none; cursor: pointer; padding: 16px 0; font-size: 1.1rem; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: system-ui, sans-serif; font-size: 1.2rem; color: var(--gold); line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { font-size: .92rem; color: var(--muted); padding-bottom: 16px; }
+    .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 30px; }
+    .figure strong { display: block; font-size: 2.1rem; font-weight: 400; color: var(--navy); line-height: 1; }
+    .figure span { font-family: system-ui, sans-serif; font-size: .78rem; color: var(--muted); }
+    .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .member { background: var(--paper); border: 1px solid var(--line); padding: 24px; }
+    .member .initials { width: 56px; height: 56px; border-radius: 50%; background: var(--navy); color: var(--gold); display: grid; place-items: center; font-size: 1.1rem; margin-bottom: 14px; }
+    .member h3 { font-weight: 400; font-size: 1.15rem; color: var(--navy); }
+    .member .role { font-family: system-ui, sans-serif; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 3px 0 10px; }
+    .member p { font-size: .9rem; color: var(--muted); }
+    .consult { display: grid; grid-template-columns: .9fr 1.1fr; gap: 36px; align-items: start; }
+    .consult address { font-style: normal; font-family: system-ui, sans-serif; font-size: .9rem; color: var(--muted); margin-top: 14px; }
+    form { background: var(--paper); border: 1.5px solid var(--ink); padding: 26px; display: grid; gap: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { font-family: system-ui, sans-serif; font-size: .74rem; font-weight: 600; letter-spacing: .04em; display: block; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; font: inherit; font-size: .94rem; padding: 10px 12px; background: #fff; border: 1px solid #cfc4b0; color: var(--ink); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .fine { font-family: system-ui, sans-serif; font-size: .76rem; color: var(--muted); }
+    .reply { font-family: system-ui, sans-serif; font-size: .88rem; color: var(--navy); font-weight: 600; min-height: 1.2em; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 38px; font-family: system-ui, sans-serif; font-size: .8rem; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 860px) {
+      .hero, .consult { grid-template-columns: 1fr; }
+      .areas, .team, .figures { grid-template-columns: 1fr; }
+      nav a { margin-left: 14px; font-size: .8rem; }
+    }
+    @media (max-width: 560px) {
+      nav a:not(.keep) { display: none; }
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topline">
+      <div class="wrap"><span>Chambers: Richmond Road, Bengaluru</span><span>Mon–Fri · 10:00am – 6:30pm · By appointment</span></div>
+    </div>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="seal" aria-hidden="true">R&amp;C</span>
+        <span><strong>Ravi &amp; Co.</strong><small>Advocates &amp; Legal Consultants</small></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#practice">Practice</a>
+        <a href="#people">People</a>
+        <a href="#consult" class="keep">Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <p class="tagline">Boutique law chamber · Est. 2011</p>
+        <h1>Clear advice for tricky contracts and quiet disputes.</h1>
+        <p>Ravi &amp; Co. is a four-lawyer chamber in Bengaluru working with founders, small manufacturers and families. We keep our caseload small so that the person you meet is the person who answers your email.</p>
+        <div class="cta">
+          <a class="btn btn-fill" href="#consult">Request a consultation</a>
+          <a class="btn btn-line" href="#practice">Areas of practice</a>
+        </div>
+      </div>
+      <aside class="creed">
+        <h2>How we work</h2>
+        <ol>
+          <li>You get a plain-language note after every significant call.</li>
+          <li>Fixed fees are quoted in writing before work starts.</li>
+          <li>If a matter belongs with another specialist, we say so on day one.</li>
+          <li>We do not chase billable hours; we chase a clean file closure.</li>
+        </ol>
+      </aside>
+    </div>
+
+    <section id="practice">
+      <div class="wrap">
+        <p class="eyebrow">Areas of practice</p>
+        <h2 class="title">Four things we do carefully</h2>
+        <p class="intro">Click any area to read what a typical engagement looks like.</p>
+        <div class="areas">
+          <details open>
+            <summary>Technology &amp; commercial contracts</summary>
+            <p>SaaS subscriptions, master services agreements, reseller and referral arrangements, NDAs and data processing terms. We draft for the day something goes wrong, not only for the day of signing.</p>
+          </details>
+          <details>
+            <summary>Property due diligence</summary>
+            <p>Title verification, khata and encumbrance checks, joint development agreements and lease drafting for residential and small commercial buyers in and around Bengaluru.</p>
+          </details>
+          <details>
+            <summary>Employment &amp; workplace advisory</summary>
+            <p>Offer letters, ESOP documentation, POSH policy reviews, separation agreements and internal inquiry support for growing companies with 10 to 300 employees.</p>
+          </details>
+          <details>
+            <summary>Civil &amp; commercial disputes</summary>
+            <p>Pre-litigation strategy, legal notices, arbitration petitions and consumer complaints. We are upfront when settlement is cheaper than a fight you will win.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="people">
+      <div class="wrap">
+        <p class="eyebrow">The chamber</p>
+        <h2 class="title">Small by design</h2>
+        <div class="figures">
+          <div class="figure"><strong>14</strong><span>years in practice</span></div>
+          <div class="figure"><strong>210+</strong><span>matters closed</span></div>
+          <div class="figure"><strong>4</strong><span>advocates, one table</span></div>
+        </div>
+        <div class="team">
+          <article class="member">
+            <div class="initials" aria-hidden="true">RV</div>
+            <h3>Adv. Ravi Varma</h3>
+            <p class="role">Founding Partner</p>
+            <p>Bengaluru High Court. Twenty-two years across commercial contracts and property disputes; keeps a standing Friday slot for young founders who cannot afford a large firm.</p>
+          </article>
+          <article class="member">
+            <div class="initials" aria-hidden="true">AM</div>
+            <h3>Adv. Ananya Menon</h3>
+            <p class="role">Partner · Tech &amp; Employment</p>
+            <p>Former in-house counsel at two SaaS companies. Drafts contracts that engineers can actually read. Handles ESOP and POSH advisory.</p>
+          </article>
+          <article class="member">
+            <div class="initials" aria-hidden="true">KS</div>
+            <h3>Karthik Shetty</h3>
+            <p class="role">Associate · Litigation</p>
+            <p>Manages disputes, arbitration filings and consumer matters. Coordinates with senior counsel before a single hearing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="consult">
+      <div class="wrap consult">
+        <div>
+          <p class="eyebrow">First conversation</p>
+          <h2 class="title">Request a consultation</h2>
+          <p class="intro" style="margin-bottom: 0">Tell us briefly what you need. The first 20-minute scoping call is free; if we take the matter on, you receive a written fee note before anything begins.</p>
+          <address>
+            No. 9, Richmond Road<br />
+            Bengaluru 560025<br />
+            chambers@ravico.example · +91 80 0000 0000
+          </address>
+        </div>
+        <form id="consultForm" novalidate>
+          <div class="row">
+            <div>
+              <label for="cname">Full name</label>
+              <input id="cname" autocomplete="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="cemail">Email</label>
+              <input id="cemail" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="cmatter">Matter type</label>
+              <select id="cmatter" required>
+                <option value="">Choose one</option>
+                <option>Technology &amp; commercial contracts</option>
+                <option>Property due diligence</option>
+                <option>Employment &amp; workplace advisory</option>
+                <option>Civil &amp; commercial disputes</option>
+              </select>
+            </div>
+            <div>
+              <label for="cbudget">Urgency</label>
+              <select id="cbudget">
+                <option>This week</option>
+                <option>Within a month</option>
+                <option>Just planning ahead</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="csummary">A few lines about the matter</label>
+            <textarea id="csummary" rows="4" placeholder="What is the situation, and what outcome would be a good one?" required></textarea>
+          </div>
+          <button class="btn btn-fill" type="submit">Send request</button>
+          <p class="fine">Sending this form does not create an advocate–client relationship. Please do not share privileged documents until we confirm acceptance in writing.</p>
+          <p class="reply" id="reply" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Ravi &amp; Co., Advocates · Bengaluru</span>
+    <span>This site is informational and not legal advice.</span>
+  </footer>
+
+  <script>
+    const form = document.getElementById("consultForm");
+    const reply = document.getElementById("reply");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("cname").value.trim();
+      const email = document.getElementById("cemail").value.trim();
+      const matter = document.getElementById("cmatter").value;
+      const summary = document.getElementById("csummary").value.trim();
+      if (name.length < 2) { reply.textContent = "Please enter your full name."; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { reply.textContent = "Please enter a valid email address."; return; }
+      if (!matter) { reply.textContent = "Select the type of matter so we can route it to the right advocate."; return; }
+      if (summary.length < 20) { reply.textContent = "Add a little more detail (at least a sentence or two) about the matter."; return; }
+      reply.textContent = "Thank you, " + name.split(" ")[0] + ". Your note on \"" + matter + "\" has been received. Ananya or Ravi will reply by email within one working day.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

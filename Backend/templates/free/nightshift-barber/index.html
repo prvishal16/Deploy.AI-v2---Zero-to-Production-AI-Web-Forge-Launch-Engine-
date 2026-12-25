@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nightshift Barber Co. — Cuts, fades &amp; hot-towel shaves in Hyderabad</title>
+  <meta name="description" content="Nightshift Barber Co. is an old-school barbershop in Jubilee Hills, open late. Skin fades, beard sculpts, hot-towel shaves, walk-ins welcome." />
+  <style>
+    :root { --ink: #121212; --panel: #1c1b19; --cream: #f4efe4; --muted: #b6ab98; --amber: #e0a33e; --line: #34302a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--ink); color: var(--cream); font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.6; }
+    .strip { background: var(--amber); color: var(--ink); text-align: center; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 8px 12px; }
+    .wrap { width: min(1080px, 92%); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(18, 18, 18, .95); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { font-family: Impact, "Arial Black", sans-serif; font-size: 1.3rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cream); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .logo span { width: 12px; height: 12px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(224, 163, 62, .22); }
+    nav a { color: var(--cream); text-decoration: none; font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-left: 26px; }
+    nav a:hover { color: var(--amber); }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; padding: 74px 0 64px; }
+    .tag { display: inline-flex; align-items: center; gap: 8px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); border: 1px solid var(--amber); padding: 6px 12px; border-radius: 999px; }
+    h1 { font-family: Impact, "Arial Black", sans-serif; text-transform: uppercase; font-weight: 400; letter-spacing: .01em; line-height: .98; font-size: clamp(3rem, 7vw, 5.6rem); margin: 18px 0; }
+    h1 em { color: var(--amber); font-style: normal; }
+    .hero p { color: var(--muted); max-width: 46ch; font-size: 1.03rem; }
+    .actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 13px 24px; font-size: .82rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--amber); cursor: pointer; font-family: inherit; }
+    .btn-fill { background: var(--amber); color: var(--ink); }
+    .btn-fill:hover { background: #f0b552; }
+    .btn-outline { color: var(--amber); background: transparent; }
+    .btn-outline:hover { background: rgba(224, 163, 62, .12); }
+    .pole { justify-self: center; width: 140px; height: 340px; border-radius: 70px; border: 6px solid var(--cream); overflow: hidden; position: relative; background: var(--cream); }
+    .pole::before { content: ""; position: absolute; inset: -40%; background: repeating-linear-gradient(135deg, #c8362e 0 22px, #f4efe4 22px 44px, #2a4fa3 44px 66px, #f4efe4 66px 88px); animation: spin 9s linear infinite; }
+    .pole::after { content: ""; position: absolute; inset: 0; border-radius: 64px; box-shadow: inset -20px 0 34px rgba(0, 0, 0, .45), inset 18px 0 26px rgba(255, 255, 255, .22); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .pole::before { animation: none; } }
+    section { padding: 62px 0; border-top: 1px solid var(--line); }
+    .eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+    h2 { font-family: Impact, "Arial Black", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: .02em; line-height: 1.05; }
+    .intro { color: var(--muted); max-width: 54ch; margin: 10px 0 30px; }
+    .price-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+    .service { display: flex; align-items: baseline; gap: 12px; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+    .service h3 { font-size: 1.02rem; font-weight: 700; }
+    .service small { color: var(--muted); font-size: .8rem; display: block; font-weight: 400; }
+    .service .dots { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-4px); }
+    .service .rup { color: var(--amber); font-weight: 800; }
+    .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .barber { background: var(--panel); border: 1px solid var(--line); padding: 26px 22px; }
+    .avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--amber); color: var(--ink); display: grid; place-items: center; font-family: Impact, "Arial Black", sans-serif; font-size: 1.5rem; margin-bottom: 16px; }
+    .barber h3 { font-size: 1.08rem; }
+    .barber .role { color: var(--amber); font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 4px 0 10px; }
+    .barber p { color: var(--muted); font-size: .9rem; }
+    .book { display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: start; }
+    form { background: var(--panel); border: 1px solid var(--line); padding: 28px; display: grid; gap: 16px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    input, select { width: 100%; background: var(--ink); border: 1px solid var(--line); color: var(--cream); font: inherit; font-size: .95rem; padding: 11px 12px; border-radius: 4px; }
+    input:focus, select:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+    .note { font-size: .8rem; color: var(--muted); }
+    #bookingResult { display: none; border: 1px solid var(--amber); color: var(--amber); padding: 14px; font-size: .9rem; }
+    #bookingResult.show { display: block; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: .84rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 820px) {
+      .hero, .book { grid-template-columns: 1fr; }
+      .pole { display: none; }
+      .price-list, .team { grid-template-columns: 1fr; }
+      nav a { margin-left: 14px; font-size: .74rem; }
+    }
+    @media (max-width: 540px) {
+      nav a:not(.nav-book) { display: none; }
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="strip">Open late · Tue–Sun · 11am to 11pm · Walk-ins welcome</div>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><span aria-hidden="true"></span>Nightshift</a>
+      <nav aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#crew">Crew</a>
+        <a href="#book" class="nav-book">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <span class="tag">Barber Co. · Jubilee Hills</span>
+        <h1>Sharp cuts. <em>Late nights.</em></h1>
+        <p>A proper barbershop for people who get off work after the salons have shut. Skin fades, beard sculpts, and a hot-towel shave that resets your whole week.</p>
+        <div class="actions">
+          <a class="btn btn-fill" href="#book">Book a chair</a>
+          <a class="btn btn-outline" href="#services">See prices</a>
+        </div>
+      </div>
+      <div class="pole" role="img" aria-label="Spinning barber pole illustration"></div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <p class="eyebrow">The menu</p>
+        <h2>Services &amp; prices</h2>
+        <p class="intro">No hidden extras. Every cut includes a wash, a hot towel and a straight-razor neckline. Card, UPI and cash all work.</p>
+        <div class="price-list">
+          <div class="service"><div><h3>Skin fade</h3><small>Clipper work, razor line-up, styling</small></div><span class="dots"></span><span class="rup">₹450</span></div>
+          <div class="service"><div><h3>Scissor cut</h3><small>Full scissor over comb, wash and style</small></div><span class="dots"></span><span class="rup">₹600</span></div>
+          <div class="service"><div><h3>Beard sculpt</h3><small>Shape, trim, hot towel and beard oil</small></div><span class="dots"></span><span class="rup">₹350</span></div>
+          <div class="service"><div><h3>Hot-towel shave</h3><small>Traditional straight-razor shave</small></div><span class="dots"></span><span class="rup">₹500</span></div>
+          <div class="service"><div><h3>The Nightshift</h3><small>Haircut, beard sculpt and shave</small></div><span class="dots"></span><span class="rup">₹1,100</span></div>
+          <div class="service"><div><h3>Kids cut (under 12)</h3><small>Patient barbers, quick clippers</small></div><span class="dots"></span><span class="rup">₹300</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="crew">
+      <div class="wrap">
+        <p class="eyebrow">Behind the chairs</p>
+        <h2>Meet the crew</h2>
+        <p class="intro">Three barbers, zero small talk unless you start it. Tell us what you want, or just say "make it tidy".</p>
+        <div class="team">
+          <article class="barber">
+            <div class="avatar" aria-hidden="true">IS</div>
+            <h3>Imran Sheikh</h3>
+            <p class="role">Founder · Fades</p>
+            <p>Fourteen years on the clippers. Imran can blend a fade so clean you will check it in every mirror on the way home.</p>
+          </article>
+          <article class="barber">
+            <div class="avatar" aria-hidden="true">DP</div>
+            <h3>Dinesh Prabhu</h3>
+            <p class="role">Scissor cuts · Shaves</p>
+            <p>Old-school scissor work and a steady hand with the straight razor. Ask him about cricket at your own risk.</p>
+          </article>
+          <article class="barber">
+            <div class="avatar" aria-hidden="true">AK</div>
+            <h3>Ayesha Khan</h3>
+            <p class="role">Beard sculpts · Colour</p>
+            <p>Precision beard lines and the only person in the shop who can be trusted to touch your hair colour.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="wrap book">
+        <div>
+          <p class="eyebrow">Reserve a chair</p>
+          <h2>Book your slot</h2>
+          <p class="intro" style="margin-bottom: 12px">We hold your chair for 10 minutes. If you are running late, call and we will shuffle things around.</p>
+          <p class="note">Road No. 36, Jubilee Hills, Hyderabad 500033 · +91 40 0000 0000</p>
+        </div>
+        <form id="bookForm" novalidate>
+          <div class="row">
+            <div>
+              <label for="bname">Name</label>
+              <input id="bname" autocomplete="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="bphone">Phone</label>
+              <input id="bphone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="bservice">Service</label>
+              <select id="bservice" required>
+                <option value="">Pick a service</option>
+                <option>Skin fade — ₹450</option>
+                <option>Scissor cut — ₹600</option>
+                <option>Beard sculpt — ₹350</option>
+                <option>Hot-towel shave — ₹500</option>
+                <option>The Nightshift — ₹1,100</option>
+                <option>Kids cut — ₹300</option>
+              </select>
+            </div>
+            <div>
+              <label for="bdate">Day</label>
+              <input id="bdate" type="date" required />
+            </div>
+          </div>
+          <div>
+            <label for="bslot">Preferred time</label>
+            <select id="bslot" required>
+              <option value="">Choose a slot</option>
+              <option>11:00am – 1:00pm</option>
+              <option>1:00pm – 4:00pm</option>
+              <option>4:00pm – 7:00pm</option>
+              <option>7:00pm – 11:00pm</option>
+            </select>
+          </div>
+          <button class="btn btn-fill" type="submit">Request booking</button>
+          <p id="bookingResult" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Nightshift Barber Co.</span>
+    <span>Walk in. Wind down. Walk out sharp.</span>
+  </footer>
+
+  <script>
+    const bookForm = document.getElementById("bookForm");
+    const result = document.getElementById("bookingResult");
+
+    bookForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("bname").value.trim();
+      const phone = document.getElementById("bphone").value.replace(/\D/g, "");
+      const service = document.getElementById("bservice").value;
+      const date = document.getElementById("bdate").value;
+      const slot = document.getElementById("bslot").value;
+
+      if (name.length < 2 || !/^[6-9]\d{9}$/.test(phone)) {
+        result.textContent = "Please add your name and a valid 10-digit mobile number.";
+        result.classList.add("show");
+        return;
+      }
+      if (!service || !date || !slot) {
+        result.textContent = "Pick a service, a day and a time slot so we can hold your chair.";
+        result.classList.add("show");
+        return;
+      }
+      result.textContent = "Requested: " + service.split(" —")[0] + " on " + date + " (" + slot + ") for " + name + ". We will text " + phone.slice(-4).replace(/^/, "••••") + " to confirm.";
+      result.classList.add("show");
+      bookForm.reset();
+    });
+  </script>
+</body>
+</html>

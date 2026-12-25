@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen Studio — Portrait &amp; street photographer in Bengaluru</title>
+  <meta name="description" content="Lumen Studio is the portfolio of Bengaluru photographer Naina Rao. Portraits, street essays and food stories shot in available light." />
+  <style>
+    :root { --paper: #f6f5f1; --ink: #121212; --grey: #6b6b66; --line: #dddcd5; --volt: #3d5afe; --soft: #e9e8ff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(1160px, 92%); margin: 0 auto; }
+    header { position: fixed; inset: 0 0 auto 0; z-index: 30; background: rgba(246, 245, 241, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; letter-spacing: -.03em; font-size: 1.2rem; text-decoration: none; color: var(--ink); }
+    .logo span { color: var(--volt); }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a { color: var(--ink); text-decoration: none; font-size: .86rem; font-weight: 600; }
+    nav a:hover { color: var(--volt); }
+    .nav .btn { background: var(--ink); color: var(--paper); padding: 8px 16px; border-radius: 999px; }
+    .nav .btn:hover { background: var(--volt); color: #fff; }
+    main { padding-top: 64px; }
+    .hero { padding: 70px 0 54px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: end; }
+    .hero h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); line-height: .98; letter-spacing: -.045em; font-weight: 800; }
+    .hero h1 em { font-family: Georgia, serif; font-weight: 400; color: var(--volt); }
+    .hero p { color: var(--grey); max-width: 34ch; font-size: 1rem; padding-bottom: 8px; }
+    .marquee { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); overflow: hidden; white-space: nowrap; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; padding: 10px 0; }
+    .marquee span { display: inline-block; animation: slide 22s linear infinite; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee span { animation: none; } }
+    section { padding: 64px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
+    .section-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -.03em; }
+    .section-head p { color: var(--grey); font-size: .92rem; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .filter { border: 1px solid var(--ink); background: transparent; border-radius: 999px; padding: 7px 15px; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+    .filter[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .shot { grid-column: span 4; border: none; padding: 0; text-align: left; background: none; cursor: pointer; font: inherit; color: inherit; }
+    .shot.wide { grid-column: span 8; }
+    .shot .frame { aspect-ratio: 4 / 5; border-radius: 4px; position: relative; overflow: hidden; transition: transform .2s ease; }
+    .shot.wide .frame { aspect-ratio: 16 / 10; }
+    .shot:hover .frame { transform: scale(.985); }
+    .shot .frame::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(18, 18, 18, .16); border-radius: 4px; }
+    .shot .cap { display: flex; justify-content: space-between; gap: 10px; margin-top: 9px; font-size: .82rem; color: var(--grey); }
+    .shot .cap strong { color: var(--ink); font-weight: 600; }
+    .f1 { background: linear-gradient(140deg, #d7d3ff 0%, #8ea0ff 42%, #2c3a8f 100%); }
+    .f2 { background: radial-gradient(circle at 68% 30%, #ffd9a8 0 18%, #d97b3a 19% 46%, #4a2413 47% 100%); }
+    .f3 { background: linear-gradient(180deg, #bfe1ff 0 46%, #f3b24b 46% 58%, #1d3a5f 58% 100%); }
+    .f4 { background: radial-gradient(circle at 32% 36%, #f8f1e1 0 12%, transparent 13%), linear-gradient(120deg, #22301f, #5a7c42 68%, #e2b13c); }
+    .f5 { background: repeating-linear-gradient(90deg, #181818 0 18px, #2d2d2d 18px 36px), radial-gradient(circle at 50% 50%, #ff5a36 0 22%, transparent 23%); background-blend-mode: screen; }
+    .f6 { background: radial-gradient(circle at 70% 68%, #ffc9d6 0 20%, transparent 21%), linear-gradient(140deg, #262246, #5e4bb0); }
+    .f7 { background: conic-gradient(from 210deg at 44% 52%, #ffd23f, #ef7d3c, #cc3f5f, #43368f, #4db3c9, #ffd23f); }
+    .f8 { background: radial-gradient(circle at 28% 24%, #ffffff 0 8%, transparent 9%), linear-gradient(160deg, #0f2f2a, #3b8f7a 52%, #d8f2c8); }
+    .f9 { background: linear-gradient(115deg, #2f1b13 0 38%, #c66a36 38% 62%, #f5dfb8 62% 100%); }
+    .shot[hidden] { display: none; }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service { border: 1px solid var(--ink); border-radius: 12px; padding: 24px; background: #fff; }
+    .service .num { font-family: Georgia, serif; font-size: 1.6rem; color: var(--volt); }
+    .service h3 { margin: 8px 0 6px; font-size: 1.12rem; letter-spacing: -.01em; }
+    .service p { color: var(--grey); font-size: .92rem; min-height: 64px; }
+    .service .from { font-weight: 700; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+    .contact h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; line-height: 1.04; }
+    .contact p { color: var(--grey); margin-top: 12px; max-width: 40ch; }
+    .contact .direct { margin-top: 22px; font-size: .95rem; }
+    .contact .direct a { color: var(--volt); text-decoration: none; font-weight: 600; }
+    .dialog { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(18, 18, 18, .72); padding: 20px; }
+    .dialog.open { display: grid; }
+    .dialog-inner { background: var(--paper); border-radius: 12px; max-width: 720px; width: 100%; overflow: hidden; position: relative; }
+    .dialog-art { aspect-ratio: 16 / 9; }
+    .dialog-body { padding: 20px 22px 24px; display: flex; justify-content: space-between; gap: 18px; align-items: center; }
+    .dialog-body h3 { letter-spacing: -.02em; }
+    .dialog-body p { color: var(--grey); font-size: .88rem; }
+    .dialog-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--paper); font-size: 1.1rem; cursor: pointer; font-weight: 700; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--grey); font-size: .84rem; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+      .shot, .shot.wide { grid-column: span 6; }
+      .shot.wide .frame { aspect-ratio: 4 / 5; }
+      .services { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; }
+      nav a:not(.btn) { display: none; }
+    }
+    @media (max-width: 560px) {
+      .shot, .shot.wide { grid-column: span 12; }
+      .service p { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top">Lumen<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#contact">Book a shoot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <h1>Quiet frames,<br /><em>loud</em> stories.</h1>
+      <p>Lumen Studio is the work of Naina Rao — a Bengaluru photographer chasing honest portraits, street corners and food worth remembering. Available for commissions across India.</p>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <span>Portraits · Street · Food · Editorial · Portraits · Street · Food · Editorial · Portraits · Street · Food · Editorial · Portraits · Street · Food · Editorial ·&nbsp;</span>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Selected work</h2>
+          <p>Click any frame for the story. 2024–2026.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter portfolio">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="portrait" aria-pressed="false">Portrait</button>
+          <button class="filter" type="button" data-filter="street" aria-pressed="false">Street</button>
+          <button class="filter" type="button" data-filter="food" aria-pressed="false">Food</button>
+        </div>
+        <div class="grid" id="grid">
+          <button class="shot wide" type="button" data-cat="street" data-title="Chowk at 6:40am" data-meta="KR Market, Bengaluru · Street · 2025" data-desc="The market before the flower carts arrive. Shot on a 35mm at f/4, available light." data-art="f3"><div class="frame f3" role="img" aria-label="Abstract sky and street tones composition"></div><div class="cap"><strong>Chowk at 6:40am</strong><span>Street</span></div></button>
+          <button class="shot" type="button" data-cat="portrait" data-title="Amma, before the wedding" data-meta="Mysuru · Portrait · 2025" data-desc="A portrait of my grandmother adjusting her silk saree in the half-hour before the house filled with people." data-art="f1"><div class="frame f1" role="img" aria-label="Soft violet portrait gradient"></div><div class="cap"><strong>Amma, before the wedding</strong><span>Portrait</span></div></button>
+          <button class="shot" type="button" data-cat="food" data-title="Filter coffee, 4pm" data-meta="Basavanagudi · Food · 2024" data-desc="The exact colour of a steel tumbler of coffee catching the temple light at Jayanagar." data-art="f2"><div class="frame f2" role="img" aria-label="Warm amber food composition"></div><div class="cap"><strong>Filter coffee, 4pm</strong><span>Food</span></div></button>
+          <button class="shot" type="button" data-cat="portrait" data-title="Ravi on the terrace" data-meta="Shivajinagar · Portrait · 2026" data-desc="Ravi runs the print shop downstairs. He agreed to one frame, then went back to work." data-art="f8"><div class="frame f8" role="img" aria-label="Deep teal and mint portrait gradient"></div><div class="cap"><strong>Ravi on the terrace</strong><span>Portrait</span></div></button>
+          <button class="shot" type="button" data-cat="food" data-title="Dosa, flipped at 7am" data-meta="Malleshwaram · Food · 2026" data-desc="One frame, one flip. The cook had done this eleven hundred mornings before." data-art="f9"><div class="frame f9" role="img" aria-label="Toasted brown food composition"></div><div class="cap"><strong>Dosa, flipped at 7am</strong><span>Food</span></div></button>
+          <button class="shot wide" type="button" data-cat="street" data-title="Rain on the 500D" data-meta="Cubbon Park route · Street · 2024" data-desc="Shot through a fogged bus window on the way home. The city went soft at the edges." data-art="f7"><div class="frame f7" role="img" aria-label="Prismatic conic gradient composition"></div><div class="cap"><strong>Rain on the 500D</strong><span>Street</span></div></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ways to work together</h2>
+          <p>All packages include a pre-shoot call, colour-graded selects and web-ready exports.</p>
+        </div>
+        <div class="services">
+          <article class="service">
+            <span class="num">01</span>
+            <h3>Portrait session</h3>
+            <p>Sixty minutes, one location in Bengaluru, twenty edited frames. Good for founders, artists and LinkedIn avatars with a pulse.</p>
+            <div class="from"><span>Starting at</span><span>₹12,000</span></div>
+          </article>
+          <article class="service">
+            <span class="num">02</span>
+            <h3>Brand &amp; food story</h3>
+            <p>Half-day shoot for cafés, restaurants and small labels. Styling help included, forty edited images for menus and socials.</p>
+            <div class="from"><span>Starting at</span><span>₹28,000</span></div>
+          </article>
+          <article class="service">
+            <span class="num">03</span>
+            <h3>Street day rate</h3>
+            <p>An editorial or documentary walk through one neighbourhood, with a written photo essay if you want the words too.</p>
+            <div class="from"><span>Starting at</span><span>₹18,000</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <div>
+          <h2>Have a story worth framing?</h2>
+          <p>Tell me what you are making and when it happens. I reply to every serious enquiry within two working days.</p>
+          <p class="direct"><a href="mailto:hello@lumenstudio.example">hello@lumenstudio.example</a><br />Bengaluru · Available to travel</p>
+        </div>
+        <div class="service" style="border-radius: 16px">
+          <h3 style="margin-top: 0">What I need from you</h3>
+          <p style="min-height: 0; margin-top: 8px">Dates, a rough budget, and two or three references of work you like. If you have none, describe the feeling instead.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" id="dialogClose" aria-label="Close frame details">✕</button>
+      <div class="dialog-art" id="dialogArt" role="img" aria-label="Selected photograph"></div>
+      <div class="dialog-body">
+        <div>
+          <h3 id="dialogTitle">Title</h3>
+          <p id="dialogMeta">Meta</p>
+          <p id="dialogDesc" style="margin-top: 6px">Description</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="wrap">
+    <span>© 2026 Lumen Studio · Naina Rao</span>
+    <span>Bengaluru, India</span>
+  </footer>
+
+  <script>
+    const filters = document.querySelectorAll(".filter");
+    const shots = document.querySelectorAll(".shot");
+    const dialog = document.getElementById("dialog");
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        filters.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        const value = button.dataset.filter;
+        shots.forEach((shot) => {
+          shot.hidden = value !== "all" && shot.dataset.cat !== value;
+        });
+      });
+    });
+
+    function openDialog(shot) {
+      document.getElementById("dialogTitle").textContent = shot.dataset.title;
+      document.getElementById("dialogMeta").textContent = shot.dataset.meta;
+      document.getElementById("dialogDesc").textContent = shot.dataset.desc;
+      const art = document.getElementById("dialogArt");
+      art.className = "dialog-art " + shot.dataset.art;
+      dialog.classList.add("open");
+      document.getElementById("dialogClose").focus();
+    }
+    function closeDialog() { dialog.classList.remove("open"); }
+
+    shots.forEach((shot) => shot.addEventListener("click", () => openDialog(shot)));
+    document.getElementById("dialogClose").addEventListener("click", closeDialog);
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) closeDialog(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeDialog(); });
+  </script>
+</body>
+</html>

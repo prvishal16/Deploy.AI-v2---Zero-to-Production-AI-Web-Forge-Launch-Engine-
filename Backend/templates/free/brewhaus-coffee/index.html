@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brewhaus Coffee — Small-batch roastery in Bengaluru</title>
+  <meta name="description" content="Brewhaus is a neighbourhood coffee roastery in Indiranagar. Seasonal single-origin beans, filter coffee, and fresh bakes every morning." />
+  <style>
+    :root { --cream: #f7f1e6; --card: #fffaf1; --espresso: #3b2314; --mocha: #6b4a2f; --amber: #c47a2b; --line: #e2d3bd; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Georgia, "Times New Roman", serif; background: var(--cream); color: var(--espresso); line-height: 1.6; }
+    .wrap { width: min(1080px, 92%); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(247, 241, 230, .94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: .02em; text-decoration: none; color: var(--espresso); display: flex; align-items: center; gap: 10px; }
+    .bean { width: 22px; height: 30px; border-radius: 50%; background: var(--amber); border: 2px solid var(--espresso); transform: rotate(24deg); position: relative; flex: none; }
+    .bean::after { content: ""; position: absolute; left: 50%; top: 3px; bottom: 3px; width: 2px; background: var(--espresso); transform: translateX(-50%) rotate(8deg); border-radius: 2px; }
+    nav a { color: var(--espresso); text-decoration: none; margin-left: 22px; font-family: system-ui, sans-serif; font-size: .92rem; font-weight: 600; }
+    nav a:hover { color: var(--amber); }
+    .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+    .eyebrow { font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; font-weight: 700; color: var(--amber); }
+    h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.04; margin: 14px 0 18px; font-weight: 700; }
+    .hero p { color: var(--mocha); font-size: 1.08rem; max-width: 46ch; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn { display: inline-block; font-family: system-ui, sans-serif; font-weight: 700; font-size: .92rem; padding: 12px 20px; border-radius: 999px; text-decoration: none; border: 2px solid var(--espresso); transition: transform .15s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-solid { background: var(--espresso); color: var(--cream); }
+    .btn-ghost { color: var(--espresso); background: transparent; }
+    .cup-scene { background: var(--card); border: 2px solid var(--espresso); border-radius: 28px; padding: 34px; box-shadow: 10px 10px 0 var(--amber); }
+    .cup { width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%; border: 12px solid var(--espresso); background: radial-gradient(circle at 38% 34%, #8a5a34, #3b2314 70%); position: relative; }
+    .cup::before { content: ""; position: absolute; right: -46px; top: 34px; width: 46px; height: 58px; border: 11px solid var(--espresso); border-left: none; border-radius: 0 40px 40px 0; }
+    .cup-scene p { text-align: center; font-family: system-ui, sans-serif; font-size: .84rem; color: var(--mocha); }
+    .cup-scene strong { display: block; font-family: Georgia, serif; font-size: 1.15rem; color: var(--espresso); margin-bottom: 4px; }
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 8px; }
+    .lede { color: var(--mocha); max-width: 56ch; margin-bottom: 26px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .tab { font-family: system-ui, sans-serif; font-weight: 700; font-size: .85rem; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--espresso); background: transparent; color: var(--espresso); cursor: pointer; }
+    .tab[aria-pressed="true"] { background: var(--espresso); color: var(--cream); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .item { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 20px; }
+    .item h3 { font-size: 1.1rem; display: flex; justify-content: space-between; gap: 12px; }
+    .item h3 span { color: var(--amber); font-family: system-ui, sans-serif; font-size: .95rem; }
+    .item p { font-size: .92rem; color: var(--mocha); margin-top: 6px; }
+    .item[hidden] { display: none; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .hours { list-style: none; font-family: system-ui, sans-serif; font-size: .95rem; }
+    .hours li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .hours li span:last-child { color: var(--mocha); }
+    address { font-style: normal; margin-top: 18px; color: var(--mocha); }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--mocha); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 820px) {
+      .hero, .split { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      nav a { margin-left: 14px; font-size: .85rem; }
+    }
+    @media (max-width: 540px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      nav a:not(.keep) { display: none; }
+      .hero { padding-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="bean" aria-hidden="true"></span>Brewhaus</a>
+      <nav aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#story">Story</a>
+        <a href="#visit" class="keep">Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Roastery · Indiranagar</p>
+        <h1>Coffee roasted this week, poured this morning.</h1>
+        <p>Brewhaus is a twelve-seat neighbourhood roastery. We buy small lots from growers in Chikmagalur and Coorg, roast twice a week, and serve filter coffee the way our grandmothers argued about it.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#menu">See the menu</a>
+          <a class="btn btn-ghost" href="#visit">Find the shop</a>
+        </div>
+      </div>
+      <div class="cup-scene">
+        <div class="cup" role="img" aria-label="Illustration of a steaming cup of filter coffee"></div>
+        <p><strong>Today at the bar</strong>Attikan Estate · honey, plum, dark cocoa</p>
+      </div>
+    </div>
+
+    <section id="menu">
+      <div class="wrap">
+        <h2>On the menu</h2>
+        <p class="lede">Everything is brewed to order. Oat milk is free, because charging extra for oats is a crime.</p>
+        <div class="tabs" role="group" aria-label="Menu categories">
+          <button class="tab" type="button" data-filter="espresso" aria-pressed="true">Espresso bar</button>
+          <button class="tab" type="button" data-filter="filter" aria-pressed="false">Filter</button>
+          <button class="tab" type="button" data-filter="bakes" aria-pressed="false">Bakes</button>
+        </div>
+        <div class="menu-grid" id="menuGrid">
+          <article class="item" data-cat="espresso"><h3>Flat white <span>₹210</span></h3><p>Double ristretto, silky steamed milk, no foam hat.</p></article>
+          <article class="item" data-cat="espresso"><h3>Cardamom cortado <span>₹190</span></h3><p>Equal parts espresso and milk, a whisper of green cardamom.</p></article>
+          <article class="item" data-cat="espresso"><h3>Jaggery latte <span>₹240</span></h3><p>House jaggery syrup, cinnamon dust, dangerously drinkable.</p></article>
+          <article class="item" data-cat="filter" hidden><h3>South Indian filter <span>₹120</span></h3><p>Peaberry blend, 70:30 chicory, served in a steel dabara.</p></article>
+          <article class="item" data-cat="filter" hidden><h3>Slow V60 <span>₹260</span></h3><p>Rotating single origin. Ask what is on the brew bar today.</p></article>
+          <article class="item" data-cat="filter" hidden><h3>Cold brew <span>₹230</span></h3><p>Steeped 16 hours, poured over one very large ice cube.</p></article>
+          <article class="item" data-cat="bakes" hidden><h3>Cardamom bun <span>₹140</span></h3><p>Laminated overnight, baked at 6am, gone by 11am.</p></article>
+          <article class="item" data-cat="bakes" hidden><h3>Chocolate babka <span>₹180</span></h3><p>Dark chocolate swirl, sea salt, slightly dangerous.</p></article>
+          <article class="item" data-cat="bakes" hidden><h3>Banana walnut loaf <span>₹120</span></h3><p>Made with the bananas that got too ripe. On purpose.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="wrap split">
+        <div>
+          <h2>Twelve seats, two roasts a week.</h2>
+          <p class="lede" style="margin-bottom: 0">We started in 2019 with a 2kg sample roaster on a balcony. The balcony is gone; the roaster is not. Every bag is stamped with the roast date, and we will happily talk your ear off about extraction.</p>
+        </div>
+        <div>
+          <h2>What we believe</h2>
+          <p class="lede" style="margin-bottom: 0">Pay growers properly, roast lighter than you think, and never let a chai drinker feel unwelcome. The chai is excellent, by the way.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap split">
+        <div>
+          <h2>Visit us</h2>
+          <address>
+            12th Main, 100 Feet Road<br />
+            Indiranagar, Bengaluru 560038<br />
+            <a href="tel:+918000000000" style="color: var(--amber)">+91 80 0000 0000</a>
+          </address>
+        </div>
+        <div>
+          <h2>Hours</h2>
+          <ul class="hours">
+            <li><span>Monday – Friday</span><span>7:30am – 9:00pm</span></li>
+            <li><span>Saturday</span><span>8:00am – 10:00pm</span></li>
+            <li><span>Sunday</span><span>8:00am – 6:00pm</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; width: 100%">
+      <span>© 2026 Brewhaus Coffee Roasters</span>
+      <span>Roasted in Bengaluru</span>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const items = document.querySelectorAll(".item");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+        const cat = tab.dataset.filter;
+        items.forEach((item) => {
+          item.hidden = item.dataset.cat !== cat;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

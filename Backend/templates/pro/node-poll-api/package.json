@@ -1,0 +1,14 @@
+{
+  "name": "chai-poll-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Poll and survey API with single-choice voting, duplicate-voter protection and live results.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^5.1.0" }
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trailmark Outdoors — Gear for the Western Ghats and beyond</title>
+  <meta name="description" content="Trailmark Outdoors makes and stocks dependable trekking gear tested on the Western Ghats. Packs, trail shoes, rain shells and camp essentials." />
+  <style>
+    :root { --forest: #173f2c; --moss: #2c5a41; --sand: #f3ead8; --paper: #fffdf8; --bark: #2b2219; --clay: #e0662a; --line: #ddd0b4; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; background: var(--sand); color: var(--bark); line-height: 1.6; }
+    .wrap { width: min(1100px, 92%); margin: 0 auto; }
+    header { background: var(--forest); color: var(--sand); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--sand); text-decoration: none; font-weight: 700; letter-spacing: .04em; font-size: 1.15rem; text-transform: uppercase; }
+    .peak { width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 18px solid var(--clay); position: relative; }
+    .peak::after { content: ""; position: absolute; left: -6px; top: 9px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid var(--sand); }
+    nav a { color: var(--sand); text-decoration: none; font-size: .9rem; font-weight: 600; margin-left: 24px; opacity: .9; }
+    nav a:hover { color: var(--clay); opacity: 1; }
+    .hero { padding: 78px 0 66px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 42px; align-items: center; }
+    .badge { display: inline-block; background: var(--clay); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 6px 11px; border-radius: 4px; }
+    h1 { font-size: clamp(2.4rem, 5.4vw, 4.1rem); line-height: 1.03; margin: 16px 0; letter-spacing: -.02em; }
+    .hero p { color: #5a4c3a; font-size: 1.06rem; max-width: 48ch; }
+    .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 13px 22px; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: .93rem; border: 2px solid var(--forest); }
+    .btn-solid { background: var(--forest); color: var(--sand); }
+    .btn-solid:hover { background: var(--moss); }
+    .btn-line { color: var(--forest); }
+    .pack-scene { background: var(--paper); border: 2px solid var(--bark); border-radius: 16px; padding: 30px; box-shadow: 8px 8px 0 var(--forest); display: grid; place-items: center; min-height: 330px; }
+    .pack { width: 190px; height: 230px; background: var(--clay); border: 3px solid var(--bark); border-radius: 54px 54px 22px 22px; position: relative; }
+    .pack::before { content: ""; position: absolute; top: -26px; left: 50%; transform: translateX(-50%); width: 86px; height: 42px; border: 3px solid var(--bark); border-bottom: none; border-radius: 24px 24px 0 0; background: transparent; }
+    .pack::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 34px; height: 74px; border-radius: 12px; background: #b84e1a; border: 3px solid var(--bark); }
+    .pocket { position: absolute; left: 50%; top: 58px; transform: translateX(-50%); width: 62px; height: 62px; border-radius: 50%; background: var(--sand); border: 3px solid var(--bark); }
+    section { padding: 62px 0; border-top: 1px solid var(--line); }
+    .eyebrow { color: var(--clay); font-weight: 800; letter-spacing: .16em; font-size: .74rem; text-transform: uppercase; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.9rem, 3.7vw, 2.7rem); letter-spacing: -.015em; line-height: 1.1; }
+    .intro { color: #655640; max-width: 56ch; margin: 10px 0 28px; }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .product { background: var(--paper); border: 2px solid var(--bark); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: transform .16s ease, box-shadow .16s ease; }
+    .product:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--forest); }
+    .product .icon { height: 110px; border-radius: 9px; background: var(--sand); border: 1.5px dashed #c4b38f; display: grid; place-items: center; font-size: 2.7rem; }
+    .product h3 { font-size: 1.05rem; }
+    .product p { font-size: .9rem; color: #655640; flex: 1; }
+    .product .row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+    .product .price { font-weight: 800; color: var(--forest); font-size: 1.05rem; }
+    .product .chip { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: #e5f0e6; color: var(--forest); padding: 4px 8px; border-radius: 99px; }
+    .reviews { display: grid; grid-template-columns: .8fr 1.2fr; gap: 36px; align-items: center; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat { background: var(--forest); color: var(--sand); padding: 20px; border-radius: 12px; }
+    .stat strong { display: block; font-size: 1.9rem; line-height: 1.1; color: #fff; }
+    .stat span { font-size: .8rem; opacity: .82; }
+    .quote-box { background: var(--paper); border: 2px solid var(--bark); border-radius: 14px; padding: 28px; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    blockquote { font-size: 1.12rem; line-height: 1.55; }
+    .quote-meta { font-size: .86rem; color: #655640; }
+    .quote-controls { display: flex; gap: 8px; }
+    .quote-controls button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--bark); background: var(--sand); font-size: 1rem; cursor: pointer; font-weight: 700; }
+    .quote-controls button:hover { background: var(--clay); color: #fff; border-color: var(--clay); }
+    .signup { background: var(--forest); color: var(--sand); border-radius: 18px; padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    .signup h2 { color: #fff; }
+    .signup p { color: #c8d8cd; font-size: .95rem; margin-top: 8px; }
+    .signup form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .signup input { flex: 1; min-width: 190px; padding: 13px 14px; border-radius: 8px; border: none; font: inherit; }
+    .signup button { padding: 13px 20px; border-radius: 8px; border: none; background: var(--clay); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+    .signup button:hover { background: #c95620; }
+    .signup .feedback { flex-basis: 100%; font-size: .88rem; color: #ffd9c4; min-height: 1.2em; }
+    footer { padding: 26px 0 38px; font-size: .85rem; color: #6d5d46; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 860px) {
+      .hero, .reviews, .signup { grid-template-columns: 1fr; }
+      .products { grid-template-columns: 1fr 1fr; }
+      .pack-scene { min-height: 280px; }
+      nav a { margin-left: 14px; font-size: .82rem; }
+    }
+    @media (max-width: 560px) {
+      .products { grid-template-columns: 1fr; }
+      nav a:not(.nav-shop) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="peak" aria-hidden="true"></span>Trailmark</a>
+      <nav aria-label="Main">
+        <a href="#gear">Gear</a>
+        <a href="#reviews">Field notes</a>
+        <a href="#club" class="nav-shop">Trail club</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <span class="badge">Tested on the Western Ghats</span>
+        <h1>Gear that earns its place in your pack.</h1>
+        <p>We design simple, repairable trekking equipment in Bengaluru and test every batch on real weekend trails before it reaches the shelf. No gimmicks, fewer straps.</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#gear">Shop the gear</a>
+          <a class="btn btn-line" href="#club">Join the trail club</a>
+        </div>
+      </div>
+      <div class="pack-scene" role="img" aria-label="Illustration of an orange trekking backpack">
+        <div class="pack"><div class="pocket"></div></div>
+      </div>
+    </div>
+
+    <section id="gear">
+      <div class="wrap">
+        <p class="eyebrow">Field-tested essentials</p>
+        <h2>Start with three things</h2>
+        <p class="intro">Our whole catalogue is short on purpose. These are the pieces we replace first when our own wear out.</p>
+        <div class="products">
+          <article class="product">
+            <div class="icon" aria-hidden="true">🎒</div>
+            <h3>Monsoon 32L Pack</h3>
+            <p>Water-resistant roll-top with a padded hip belt and a pocket that actually fits a water bottle. 980g.</p>
+            <div class="row"><span class="price">₹4,850</span><span class="chip">Bestseller</span></div>
+          </article>
+          <article class="product">
+            <div class="icon" aria-hidden="true">🥾</div>
+            <h3>Laterite Trail Shoe</h3>
+            <p>Grippy lugged sole for wet red mud, drainage mesh and a rock plate that forgives careless steps.</p>
+            <div class="row"><span class="price">₹3,990</span><span class="chip">Ghats-tested</span></div>
+          </article>
+          <article class="product">
+            <div class="icon" aria-hidden="true">🧥</div>
+            <h3>Cloudburst Shell</h3>
+            <p>A 2.5-layer rain shell that packs into its own pocket. Taped seams, pit zips, 210g.</p>
+            <div class="row"><span class="price">₹5,400</span><span class="chip">New batch</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="wrap reviews">
+        <div>
+          <p class="eyebrow">By the numbers</p>
+          <h2>Built for repeat weekends</h2>
+          <div class="stats" style="margin-top: 22px">
+            <div class="stat"><strong>1,900+</strong><span>trails walked in field tests</span></div>
+            <div class="stat"><strong>4.8/5</strong><span>average from 612 reviews</span></div>
+            <div class="stat"><strong>14</strong><span>repair kits sent free each month</span></div>
+            <div class="stat"><strong>3 yr</strong><span>repair promise on every pack</span></div>
+          </div>
+        </div>
+        <div class="quote-box" aria-live="polite">
+          <blockquote id="quoteText">"Took the 32L pack on the Kudremukh loop in pouring rain. Everything inside stayed dry and my shoulders were fine on day two."</blockquote>
+          <div style="display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap">
+            <p class="quote-meta" id="quoteMeta">Meera R. · Kudremukh trek</p>
+            <div class="quote-controls">
+              <button type="button" id="prevQuote" aria-label="Previous review">←</button>
+              <button type="button" id="nextQuote" aria-label="Next review">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="club">
+      <div class="wrap">
+        <div class="signup">
+          <div>
+            <h2>Trail club dispatches</h2>
+            <p>One short email a month: a route worth doing, a gear care tip, and early access to new batches. No spam, ever.</p>
+          </div>
+          <form id="clubForm" novalidate>
+            <input id="clubEmail" type="email" placeholder="you@example.com" aria-label="Email address" required />
+            <button type="submit">Join</button>
+            <p class="feedback" id="clubFeedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Trailmark Outdoors · Bengaluru</span>
+    <span>Made for the long way round</span>
+  </footer>
+
+  <script>
+    const quotes = [
+      { text: "\"Took the 32L pack on the Kudremukh loop in pouring rain. Everything inside stayed dry and my shoulders were fine on day two.\"", meta: "Meera R. · Kudremukh trek" },
+      { text: "\"The Laterite shoes finally fixed my slipping problem on wet granite. I have retired my old pair for good.\"", meta: "Karthik S. · Tadiandamol trek" },
+      { text: "\"Ripped a strap on a branch near Netravati peak. Trailmark posted a replacement stitch kit free within four days.\"", meta: "Farhan A. · Netravati peak" }
+    ];
+    let qIndex = 0;
+    const quoteText = document.getElementById("quoteText");
+    const quoteMeta = document.getElementById("quoteMeta");
+    function showQuote(next) {
+      qIndex = (next + quotes.length) % quotes.length;
+      quoteText.textContent = quotes[qIndex].text;
+      quoteMeta.textContent = quotes[qIndex].meta;
+    }
+    document.getElementById("prevQuote").addEventListener("click", () => showQuote(qIndex - 1));
+    document.getElementById("nextQuote").addEventListener("click", () => showQuote(qIndex + 1));
+
+    const clubForm = document.getElementById("clubForm");
+    const clubEmail = document.getElementById("clubEmail");
+    const clubFeedback = document.getElementById("clubFeedback");
+    clubForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = clubEmail.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        clubFeedback.textContent = "That email looks off. Mind checking it?";
+        return;
+      }
+      clubFeedback.textContent = "You are in! The next dispatch lands on the first Monday of the month.";
+      clubForm.reset();
+    });
+  </script>
+</body>
+</html>

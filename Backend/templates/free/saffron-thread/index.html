@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffron Thread — Handwoven sarees from Kanchipuram &amp; Chanderi</title>
+  <meta name="description" content="Saffron Thread is a family-run handloom store in Chennai's Mylapore. Kanchipuram silks, Chanderi cottons and honest weave notes for every saree." />
+  <style>
+    :root { --ivory: #fbf5ea; --card: #fffaf1; --maroon: #6e1b2c; --maroon-deep: #4c0f1d; --gold: #c9952c; --ink: #2b1a12; --muted: #7a6455; --line: #e7d8c2; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Georgia, "Times New Roman", serif; background: var(--ivory); color: var(--ink); line-height: 1.65; }
+    .wrap { width: min(1080px, 92%); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); background: var(--ivory); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; gap: 12px; }
+    .logo { text-decoration: none; color: var(--maroon); font-size: 1.45rem; letter-spacing: .01em; display: flex; align-items: center; gap: 10px; }
+    .motif { width: 26px; height: 26px; border: 2px solid var(--gold); transform: rotate(45deg); position: relative; flex: none; }
+    .motif::after { content: ""; position: absolute; inset: 5px; background: var(--maroon); }
+    nav a { color: var(--ink); text-decoration: none; font-family: system-ui, sans-serif; font-size: .84rem; font-weight: 600; margin-left: 22px; }
+    nav a:hover { color: var(--maroon); }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 64px 0 58px; }
+    .kicker { font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing: .2em; font-size: .7rem; font-weight: 700; color: var(--gold); }
+    h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); line-height: 1.06; font-weight: 400; margin: 14px 0 16px; color: var(--maroon-deep); }
+    .hero p { color: var(--muted); max-width: 46ch; font-size: 1.04rem; }
+    .cta { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+    .btn { font-family: system-ui, sans-serif; font-weight: 700; font-size: .85rem; text-decoration: none; padding: 12px 22px; border: 1.5px solid var(--maroon); display: inline-block; }
+    .btn-fill { background: var(--maroon); color: var(--ivory); }
+    .btn-fill:hover { background: var(--maroon-deep); }
+    .btn-line { color: var(--maroon); }
+    .swatch-card { background: var(--card); border: 1.5px solid var(--ink); padding: 26px; box-shadow: 8px 8px 0 var(--gold); }
+    .weave { height: 190px; border: 1.5px solid var(--maroon-deep); background: repeating-linear-gradient(45deg, var(--maroon) 0 14px, var(--maroon-deep) 14px 28px), linear-gradient(var(--gold), var(--gold)); background-size: 100% 64%, 100% 22%; background-position: 0 0, 0 100%; background-repeat: no-repeat; position: relative; }
+    .weave::after { content: ""; position: absolute; inset: 16px; border: 2px dotted var(--gold); }
+    .swatch-card p { font-family: system-ui, sans-serif; font-size: .8rem; color: var(--muted); margin-top: 14px; }
+    .swatch-card strong { font-family: Georgia, serif; font-size: 1.05rem; color: var(--maroon-deep); display: block; }
+    section { padding: 58px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 400; margin-bottom: 8px; color: var(--maroon-deep); }
+    .intro { color: var(--muted); max-width: 56ch; margin-bottom: 26px; }
+    .collection { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .piece { background: var(--card); border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .piece .band { height: 10px; background: linear-gradient(90deg, var(--maroon), var(--gold), var(--maroon)); }
+    .piece h3 { font-weight: 400; font-size: 1.25rem; color: var(--maroon-deep); }
+    .piece p { font-family: system-ui, sans-serif; font-size: .88rem; color: var(--muted); flex: 1; }
+    .piece .price { font-family: system-ui, sans-serif; font-size: .82rem; font-weight: 700; color: var(--maroon); letter-spacing: .02em; }
+    .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .note h3 { font-weight: 400; font-size: 1.12rem; margin-bottom: 4px; }
+    .note p { font-family: system-ui, sans-serif; font-size: .88rem; color: var(--muted); }
+    .note .n { font-family: Georgia, serif; color: var(--gold); font-size: 1.6rem; display: block; line-height: 1; margin-bottom: 8px; }
+    .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .visit address { font-style: normal; color: var(--muted); font-family: system-ui, sans-serif; font-size: .94rem; margin-top: 10px; }
+    .visit table { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; font-size: .9rem; }
+    .visit td { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .visit td:last-child { text-align: right; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 38px; font-family: system-ui, sans-serif; font-size: .82rem; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 840px) {
+      .hero, .visit { grid-template-columns: 1fr; }
+      .collection, .notes { grid-template-columns: 1fr; }
+      nav a { margin-left: 14px; font-size: .8rem; }
+    }
+    @media (max-width: 560px) { nav a:not(.keep) { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><span class="motif" aria-hidden="true"></span>Saffron Thread</a>
+      <nav aria-label="Main">
+        <a href="#collections">Collections</a>
+        <a href="#weaves">Weave notes</a>
+        <a href="#visit" class="keep">Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <p class="kicker">Handloom store · Mylapore, since 1978</p>
+        <h1>Sarees with a family name on every thread.</h1>
+        <p>We work directly with weaver families in Kanchipuram, Arani and Chanderi. Every saree on our shelves comes with the name of the loom that made it and the months it took.</p>
+        <div class="cta">
+          <a class="btn btn-fill" href="#collections">Explore collections</a>
+          <a class="btn btn-line" href="#visit">Plan a visit</a>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="weave" role="img" aria-label="Illustration of a maroon and gold Kanchipuram weave with a zari border"></div>
+        <p><strong>This week on the counter</strong>Korvai border · pure zari · 6.2m · woven over 11 days</p>
+      </div>
+    </div>
+
+    <section id="collections">
+      <div class="wrap">
+        <h2>Three shelves, three moods</h2>
+        <p class="intro">Nothing is "one size fits all" here. Tell us the occasion, the city you are travelling from, and how often you plan to wear it.</p>
+        <div class="collection">
+          <article class="piece">
+            <span class="band" aria-hidden="true"></span>
+            <h3>Kanchipuram Silks</h3>
+            <p>Pure mulberry silk, korvai borders, natural dyes. For weddings, first ceremonies and heirlooms that get passed down.</p>
+            <span class="price">₹8,500 – ₹48,000</span>
+          </article>
+          <article class="piece">
+            <span class="band" aria-hidden="true"></span>
+            <h3>Chanderi &amp; Maheshwari</h3>
+            <p>Feather-light handloom cotton-silk, perfect for long temple days and Bengaluru summers.</p>
+            <span class="price">₹2,400 – ₹7,200</span>
+          </article>
+          <article class="piece">
+            <span class="band" aria-hidden="true"></span>
+            <h3>Everyday Handloom Cottons</h3>
+            <p>Soft, breathable, office-friendly. Pre-shrunk and colour-tested by us before it reaches the shelf.</p>
+            <span class="price">₹1,150 – ₹2,900</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="weaves">
+      <div class="wrap">
+        <h2>How we buy</h2>
+        <p class="intro">No middlemen, no powerloom lookalikes sold as handloom.</p>
+        <div class="notes">
+          <div class="note"><span class="n">01</span><h3>We visit the looms</h3><p>Two buying trips a year, on the floor with the weaving families, paying a fair price before a single saree is woven.</p></div>
+          <div class="note"><span class="n">02</span><h3>Every saree is tagged</h3><p>Weaver name, village, weave type, yarn count and zari purity. Ask us anything about any piece.</p></div>
+          <div class="note"><span class="n">03</span><h3>Silk mark &amp; service</h3><p>Silk Mark-certified silks, and free tassel-matching and fall-stitching for life. Yes, even for old pieces.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap visit">
+        <div>
+          <h2>Visit the store</h2>
+          <address>
+            No. 18, North Mada Street<br />
+            Mylapore, Chennai 600004<br />
+            +91 44 0000 0000 · hello@saffronthread.example
+          </address>
+          <p class="intro" style="margin-top: 16px">Draping help available every day. Appointments preferred for wedding parties of four or more.</p>
+        </div>
+        <div>
+          <table>
+            <tr><td>Monday – Saturday</td><td>10:30am – 8:30pm</td></tr>
+            <tr><td>Sunday</td><td>10:30am – 6:00pm</td></tr>
+            <tr><td>Kalyanam season</td><td>Open till 9:30pm</td></tr>
+            <tr><td>Silk re-knotting &amp; polishing</td><td>Wednesdays &amp; Saturdays</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Saffron Thread Handlooms</span>
+    <span>Woven by hand, sold with honesty</span>
+  </footer>
+</body>
+</html>

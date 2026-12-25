@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltCharge — EV fast charging across Bengaluru</title>
+  <meta name="description" content="VoltCharge runs fast EV charging stations across Bengaluru with live availability, transparent pricing per kWh and a simple monthly savings calculator." />
+  <style>
+    :root { --night: #0c1116; --panel: #131b22; --panel-2: #1a252e; --lime: #c6ff3d; --lime-dark: #9cd61b; --white: #f2f6f8; --muted: #93a3ae; --line: #26343f; --danger: #ff6b5e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--night); color: var(--white); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6; }
+    .wrap { width: min(1080px, 92%); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(12, 17, 22, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-weight: 800; letter-spacing: -.02em; font-size: 1.2rem; }
+    .bolt { width: 26px; height: 26px; background: var(--lime); color: var(--night); display: grid; place-items: center; border-radius: 7px; font-weight: 900; font-size: .95rem; transform: skewX(-8deg); }
+    nav a { color: var(--white); text-decoration: none; font-size: .88rem; font-weight: 600; margin-left: 24px; }
+    nav a:hover { color: var(--lime); }
+    .hero { display: grid; grid-template-columns: 1.08fr .92fr; gap: 42px; align-items: center; padding: 66px 0 56px; }
+    .live { display: inline-flex; align-items: center; gap: 8px; font-size: .76rem; font-weight: 700; color: var(--lime); border: 1px solid var(--line); border-radius: 99px; padding: 6px 13px; background: var(--panel); }
+    .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(198, 255, 61, .18); }
+    h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); line-height: 1.02; letter-spacing: -.04em; margin: 16px 0; font-weight: 800; }
+    h1 span { color: var(--lime); }
+    .hero p { color: var(--muted); max-width: 48ch; font-size: 1.04rem; }
+    .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: .92rem; text-decoration: none; border: 1.5px solid var(--line); color: var(--white); background: var(--panel); cursor: pointer; font-family: inherit; }
+    .btn:hover { border-color: var(--lime); }
+    .btn-lime { background: var(--lime); color: var(--night); border-color: var(--lime); }
+    .btn-lime:hover { background: var(--lime-dark); border-color: var(--lime-dark); }
+    .map-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+    .map-card h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+    .map { height: 180px; margin: 14px 0; border-radius: 12px; background: radial-gradient(circle at 24% 40%, rgba(198, 255, 61, .3) 0 6px, transparent 7px), radial-gradient(circle at 62% 28%, rgba(198, 255, 61, .3) 0 6px, transparent 7px), radial-gradient(circle at 78% 66%, rgba(198, 255, 61, .3) 0 6px, transparent 7px), linear-gradient(135deg, #16232d, #0e161d); border: 1px solid var(--line); position: relative; overflow: hidden; }
+    .map::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px); background-size: 28px 28px; }
+    .map .pin { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px rgba(198, 255, 61, .22); }
+    .map .pin.p1 { left: 24%; top: 40%; }
+    .map .pin.p2 { left: 62%; top: 28%; }
+    .map .pin.p3 { left: 78%; top: 66%; }
+    .station-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: .88rem; }
+    .station-row strong { font-weight: 600; }
+    .station-row .free { color: var(--lime); font-weight: 700; font-size: .8rem; }
+    .station-row .busy { color: var(--danger); font-weight: 700; font-size: .8rem; }
+    section { padding: 58px 0; border-top: 1px solid var(--line); }
+    .eyebrow { color: var(--lime); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); letter-spacing: -.03em; line-height: 1.08; }
+    .intro { color: var(--muted); max-width: 56ch; margin: 10px 0 26px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .step b { color: var(--lime); font-size: 1.5rem; display: block; margin-bottom: 8px; }
+    .step h3 { font-size: 1.08rem; margin-bottom: 4px; }
+    .step p { color: var(--muted); font-size: .9rem; }
+    .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
+    .calc-controls { display: grid; gap: 18px; }
+    .field label { display: flex; justify-content: space-between; font-size: .82rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .field label output { color: var(--lime); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--lime); height: 28px; }
+    .calc-out { border: 1px solid var(--line); border-radius: 16px; padding: 24px; background: var(--night); display: grid; gap: 12px; }
+    .calc-out .big { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; color: var(--lime); letter-spacing: -.03em; line-height: 1; }
+    .calc-out .label { color: var(--muted); font-size: .82rem; }
+    .calc-out .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .calc-out .split strong { display: block; font-size: 1.12rem; }
+    .calc-out .split span { color: var(--muted); font-size: .78rem; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 38px; color: var(--muted); font-size: .84rem; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 860px) {
+      .hero, .calc { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      nav a { margin-left: 14px; font-size: .82rem; }
+    }
+    @media (max-width: 560px) {
+      nav a:not(.keep) { display: none; }
+      .calc { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><span class="bolt" aria-hidden="true">⚡</span>VoltCharge</a>
+      <nav aria-label="Main">
+        <a href="#network">Network</a>
+        <a href="#how">How it works</a>
+        <a href="#savings" class="keep">Savings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <span class="live"><i aria-hidden="true"></i>18 of 24 chargers free right now</span>
+        <h1>Charge fast. <span>Pay only</span> for the units.</h1>
+        <p>VoltCharge is a growing network of DC fast chargers across Bengaluru — Indiranagar to Whitefield. No subscription, no idle fee for the first 20 minutes, receipts in your inbox.</p>
+        <div class="cta">
+          <a class="btn btn-lime" href="#network">Find a charger</a>
+          <a class="btn" href="#savings">Calculate my savings</a>
+        </div>
+      </div>
+      <div class="map-card">
+        <h3>Live network · Bengaluru</h3>
+        <div class="map" role="img" aria-label="Illustrated map with three charger pins">
+          <span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span>
+        </div>
+        <div class="station-row"><strong>Indiranagar · 100ft Rd</strong><span class="free">3 of 4 free</span></div>
+        <div class="station-row"><strong>Whitefield · ITPL Main Rd</strong><span class="free">2 of 2 free</span></div>
+        <div class="station-row"><strong>Jayanagar · 4th Block</strong><span class="busy">Full · 12 min wait</span></div>
+      </div>
+    </div>
+
+    <section id="network">
+      <div class="wrap">
+        <p class="eyebrow">Transparent pricing</p>
+        <h2>₹18 per kWh. Flat.</h2>
+        <p class="intro">No connection fee, no parking add-on during charging, no surge pricing at peak hours. AC slow chargers cost ₹11 per kWh if you are staying for lunch.</p>
+        <div class="steps">
+          <div class="step"><b>24</b><h3>DC fast guns</h3><p>Across six hubs including Indiranagar, Koramangala, Whitefield and Jayanagar. 50kW and 60kW CCS2 units.</p></div>
+          <div class="step"><b>30 min</b><h3>Typical top-up</h3><p>Most cars go from 20% to 80% in half an hour at our 50kW+ points while you grab a filter coffee.</p></div>
+          <div class="step"><b>24×7</b><h3>Always on</h3><p>Chargers are monitored remotely and our support number is answered by a human, even on Sundays.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <p class="eyebrow">Three steps</p>
+        <h2>From empty to enough</h2>
+        <p class="intro">Scan, plug, charge. Payment settles automatically when you unplug.</p>
+        <div class="steps">
+          <div class="step"><b>1</b><h3>Reserve a slot</h3><p>Open the app, see live availability and hold a gun for ten minutes so nobody takes it first.</p></div>
+          <div class="step"><b>2</b><h3>Plug and scan</h3><p>Scan the QR on the gun. The charger starts once your car handshakes, usually under 20 seconds.</p></div>
+          <div class="step"><b>3</b><h3>Unplug and go</h3><p>Billing is per kWh used. UPI autopay or card is charged and the receipt lands in your inbox.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="savings">
+      <div class="wrap">
+        <p class="eyebrow">Petrol vs electric</p>
+        <h2>What would you save?</h2>
+        <p class="intro">Drag the sliders to match your driving. The comparison assumes a petrol commuter at 16 km/l and our ₹18 per kWh DC rate.</p>
+        <div class="calc">
+          <div class="calc-controls">
+            <div class="field">
+              <label for="km">Distance driven each month <output id="kmOut">1,000 km</output></label>
+              <input id="km" type="range" min="200" max="3000" step="100" value="1000" />
+            </div>
+            <div class="field">
+              <label for="eff">Your EV efficiency <output id="effOut">6.5 km per kWh</output></label>
+              <input id="eff" type="range" min="4" max="10" step="0.5" value="6.5" />
+            </div>
+            <div class="field">
+              <label for="price">Petrol price <output id="priceOut">₹105 per litre</output></label>
+              <input id="price" type="range" min="90" max="130" step="1" value="105" />
+            </div>
+          </div>
+          <div class="calc-out" aria-live="polite">
+            <div>
+              <span class="label">Estimated monthly saving</span>
+              <div class="big" id="savingsOut">₹0</div>
+            </div>
+            <div class="split">
+              <div><span>EV charging cost</span><strong id="evOut">₹0</strong></div>
+              <div><span>Petrol cost</span><strong id="petrolOut">₹0</strong></div>
+            </div>
+            <p style="color: var(--muted); font-size: .78rem">Assumes a petrol commuter with 16 km/l. Charging at our ₹18/kWh DC rate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 VoltCharge Mobility · Bengaluru</span>
+    <span>hello@voltcharge.example · 1800 000 0000</span>
+  </footer>
+
+  <script>
+    const km = document.getElementById("km");
+    const eff = document.getElementById("eff");
+    const price = document.getElementById("price");
+    const inr = (value) => "₹" + Math.round(value).toLocaleString("en-IN");
+
+    function update() {
+      const kmValue = Number(km.value);
+      const effValue = Number(eff.value);
+      const priceValue = Number(price.value);
+      document.getElementById("kmOut").textContent = kmValue.toLocaleString("en-IN") + " km";
+      document.getElementById("effOut").textContent = effValue + " km per kWh";
+      document.getElementById("priceOut").textContent = "₹" + priceValue + " per litre";
+
+      const evCost = (kmValue / effValue) * 18;
+      const petrolCost = (kmValue / 16) * priceValue;
+      const savings = Math.max(0, petrolCost - evCost);
+      document.getElementById("evOut").textContent = inr(evCost);
+      document.getElementById("petrolOut").textContent = inr(petrolCost);
+      document.getElementById("savingsOut").textContent = inr(savings);
+    }
+
+    [km, eff, price].forEach((input) => input.addEventListener("input", update));
+    update();
+  </script>
+</body>
+</html>

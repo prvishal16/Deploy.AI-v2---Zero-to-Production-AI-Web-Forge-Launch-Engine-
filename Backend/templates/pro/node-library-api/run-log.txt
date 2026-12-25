@@ -1,0 +1,26 @@
+Recorded run · 2026-12-24
+Node v26.1.0 · Express 5 · PORT 4104
+Commands: cd node-library-api && npm install && npm start   (server: granthalaya-library-api listening on http://localhost:4104)
+
+> GET /health
+< 200 {"ok":true,"service":"granthalaya-library-api"}
+
+> GET /api/books?q=ghosh
+< 200 {"books":[{"id":"bk_1","title":"The Sea of Poppies","author":"Amitav Ghosh","copies":3,"isbn":"9780143066504","available":3}],"count":1}
+
+> POST /api/loans {"bookId":"bk_3","memberId":"mem_1"}
+< 201 {"id":"loan_1","bookId":"bk_3","memberId":"mem_1","borrowedOn":"2026-12-24","dueOn":"2027-01-07","title":"Ghachar Ghochar","member":"Meghna Rao"}
+
+> POST /api/loans {"bookId":"bk_3","memberId":"mem_2"}
+< 409 {"error":"No copies available right now"}
+
+> GET /api/members/mem_1
+< 200 {"id":"mem_1","name":"Meghna Rao","activeLoans":[{"id":"loan_1","bookId":"bk_3","memberId":"mem_1","borrowedOn":"2026-12-24","dueOn":"2027-01-07"}]}
+
+> POST /api/loans/loan_1/return
+< 200 {"returned":{"id":"loan_1","bookId":"bk_3","memberId":"mem_1","borrowedOn":"2026-12-24","dueOn":"2027-01-07"}}
+
+> GET /api/books
+< 200 {"books":[{"id":"bk_1","title":"The Sea of Poppies","author":"Amitav Ghosh","copies":3,"isbn":"9780143066504","available":3},{"id":"bk_2","title":"Braiding Sweetgrass","author":"Robin Wall Kimmerer","copies":2,"isbn":"9781571313560","available":2},{"id":"bk_3","title":"Ghachar Ghochar","author":"Vivek Shanbhag","copies":1,"isbn":"9780143425462","available":1},{"id":"bk_4","title":"The Gita for Children","author":"Roopa Pai","copies":2,"isbn":"9789383331120","available":2}],"count":4}
+
+Server stopped cleanly after recording.

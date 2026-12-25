@@ -1,0 +1,14 @@
+{
+  "name": "khata-expense-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Expense tracker API with categories, monthly totals and budget warnings.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^5.1.0" }
+}

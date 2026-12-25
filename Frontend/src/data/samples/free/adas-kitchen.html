@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ada's Kitchen — Home-style meals delivered in Chennai</title>
+  <meta name="description" content="Ada's Kitchen is a small family cloud kitchen in Chennai serving rotating daily menus, tiffin boxes and weekend biryani. Order before 10am for lunch." />
+  <style>
+    :root { --cream: #fff7e8; --card: #fffdf7; --char: #22201d; --tomato: #c53030; --tomato-dark: #9b1c1c; --turmeric: #e8a723; --muted: #6f665a; --line: #ecdfc8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--cream); color: var(--char); line-height: 1.6; }
+    .wrap { width: min(1060px, 92%); margin: 0 auto; }
+    header { background: var(--card); border-bottom: 2px solid var(--char); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--char); font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+    .pot { width: 32px; height: 24px; background: var(--tomato); border: 2px solid var(--char); border-radius: 4px 4px 12px 12px; position: relative; }
+    .pot::before { content: ""; position: absolute; left: 4px; right: 4px; top: -11px; height: 11px; background: var(--turmeric); border: 2px solid var(--char); border-bottom: none; border-radius: 12px 12px 0 0; }
+    nav a { color: var(--char); text-decoration: none; font-weight: 600; font-size: .92rem; margin-left: 22px; }
+    nav a:hover { color: var(--tomato); }
+    .hero { padding: 64px 0 56px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: #fdebd0; color: #8a4b08; font-size: .78rem; font-weight: 700; padding: 6px 13px; border-radius: 999px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e44; }
+    h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); line-height: 1.04; letter-spacing: -.035em; margin: 16px 0; font-weight: 800; }
+    h1 span { color: var(--tomato); }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 46ch; }
+    .cta { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 13px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: .94rem; cursor: pointer; font-family: inherit; border: 2px solid var(--char); }
+    .btn-solid { background: var(--tomato); color: #fff; border-color: var(--tomato); }
+    .btn-solid:hover { background: var(--tomato-dark); border-color: var(--tomato-dark); }
+    .btn-line { color: var(--char); background: transparent; }
+    .btn-line:hover { background: #f7ecd8; }
+    .thali { background: var(--card); border: 2px solid var(--char); border-radius: 24px; padding: 24px; box-shadow: 8px 8px 0 var(--turmeric); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .dish { background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-height: 120px; }
+    .dish .shape { width: 46px; height: 46px; border-radius: 50%; background: var(--tomato); opacity: .9; position: relative; }
+    .dish:nth-child(2) .shape { background: var(--turmeric); border-radius: 10px 50% 50% 50%; }
+    .dish:nth-child(3) .shape { background: #3f8f5a; border-radius: 50% 10px 50% 10px; }
+    .dish:nth-child(4) .shape { background: #f0d9a8; border: 2px solid var(--char); }
+    .dish strong { font-size: .92rem; }
+    .dish span { color: var(--muted); font-size: .8rem; }
+    section { padding: 58px 0; border-top: 1px solid var(--line); }
+    .eyebrow { color: var(--tomato); font-weight: 800; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); letter-spacing: -.025em; line-height: 1.1; }
+    .intro { color: var(--muted); max-width: 56ch; margin: 10px 0 26px; }
+    .days { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .day { font-family: inherit; font-weight: 700; font-size: .86rem; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--char); background: var(--card); cursor: pointer; }
+    .day[aria-pressed="true"] { background: var(--char); color: var(--cream); }
+    .menu-card { background: var(--card); border: 2px solid var(--char); border-radius: 20px; padding: 28px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; }
+    .menu-card h3 { font-size: 1.5rem; letter-spacing: -.02em; }
+    .items { list-style: none; margin-top: 14px; display: grid; gap: 10px; }
+    .items li { display: flex; gap: 10px; align-items: baseline; }
+    .items li::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--tomato); transform: translateY(-1px); }
+    .price-box { background: var(--cream); border: 1px dashed #cbb891; border-radius: 16px; padding: 20px; }
+    .price-box .big { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
+    .price-box p { font-size: .84rem; color: var(--muted); margin-top: 4px; }
+    .price-box ul { list-style: none; margin-top: 14px; font-size: .86rem; display: grid; gap: 6px; }
+    .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pack { background: var(--card); border: 2px solid var(--char); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .pack.featured { background: var(--char); color: var(--cream); box-shadow: 7px 7px 0 var(--tomato); }
+    .pack .tag { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tomato); }
+    .pack.featured .tag { color: var(--turmeric); }
+    .pack h3 { font-size: 1.2rem; }
+    .pack p { font-size: .9rem; color: var(--muted); flex: 1; }
+    .pack.featured p { color: #d8cfc2; }
+    .pack .amount { font-size: 1.5rem; font-weight: 800; }
+    .order { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+    form { background: var(--card); border: 2px solid var(--char); border-radius: 20px; padding: 26px; display: grid; gap: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: .78rem; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; font: inherit; font-size: .94rem; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #d9c9ad; background: #fff; color: var(--char); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--turmeric); outline-offset: 1px; border-color: transparent; }
+    .err { color: #a32424; font-size: .78rem; min-height: 1.05em; margin-top: 3px; }
+    .total { background: var(--cream); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; font-weight: 700; }
+    .summary { display: none; background: #e8f6ec; border: 1.5px solid #2f9e44; border-radius: 14px; padding: 16px; font-size: .9rem; }
+    .summary.show { display: block; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 860px) {
+      .hero, .menu-card, .order { grid-template-columns: 1fr; }
+      .packs { grid-template-columns: 1fr; }
+      nav a { margin-left: 14px; font-size: .85rem; }
+    }
+    @media (max-width: 560px) {
+      nav a:not(.nav-order) { display: none; }
+      .row { grid-template-columns: 1fr; }
+      .thali { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="pot" aria-hidden="true"></span>Ada's Kitchen</a>
+      <nav aria-label="Main">
+        <a href="#menu">Today's menu</a>
+        <a href="#packs">Tiffin packs</a>
+        <a href="#order" class="nav-order">Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Open today · Lunch orders close at 10am</span>
+        <h1>Home food, cooked <span>fresh</span> every morning.</h1>
+        <p>Ada's Kitchen is a two-person cloud kitchen in T. Nagar. One rotating menu a day, seasonal vegetables from the Koyambedu market, and sambar that has been simmering since 6am.</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#order">Order lunch</a>
+          <a class="btn btn-line" href="#menu">See this week's menu</a>
+        </div>
+      </div>
+      <div class="thali" role="img" aria-label="Illustration of a four-dish South Indian thali">
+        <div class="dish"><span class="shape"></span><strong>Kuzhambu</strong><span>tamarind + spice</span></div>
+        <div class="dish"><span class="shape"></span><strong>Poriyal</strong><span>seasonal greens</span></div>
+        <div class="dish"><span class="shape"></span><strong>Keerai</strong><span>spinach dal</span></div>
+        <div class="dish"><span class="shape"></span><strong>Appalam</strong><span>crisp on the side</span></div>
+      </div>
+    </div>
+
+    <section id="menu">
+      <div class="wrap">
+        <p class="eyebrow">Rotating weekly menu</p>
+        <h2>What's cooking?</h2>
+        <p class="intro">Tap a day to peek at the lunch thali. Everything is cooked in sesame oil and groundnut oil; no palm oil, no food colour.</p>
+        <div class="days" role="group" aria-label="Choose a day">
+          <button class="day" type="button" data-day="0" aria-pressed="true">Monday</button>
+          <button class="day" type="button" data-day="1" aria-pressed="false">Tuesday</button>
+          <button class="day" type="button" data-day="2" aria-pressed="false">Wednesday</button>
+          <button class="day" type="button" data-day="3" aria-pressed="false">Thursday</button>
+          <button class="day" type="button" data-day="4" aria-pressed="false">Friday</button>
+          <button class="day" type="button" data-day="5" aria-pressed="false">Saturday</button>
+        </div>
+        <div class="menu-card" aria-live="polite">
+          <div>
+            <h3 id="menuTitle">Monday · Vathal Kuzhambu day</h3>
+            <ul class="items" id="menuItems">
+              <li>Vathal kuzhambu with sundakkai</li>
+              <li>Beans poriyal with fresh coconut</li>
+              <li>Keerai masiyal</li>
+              <li>Appalam, curd and pickle</li>
+            </ul>
+          </div>
+          <div class="price-box">
+            <span class="big" id="menuPrice">₹139</span>
+            <p>Full thali, unlimited rice. Add a boiled egg for ₹20.</p>
+            <ul>
+              <li>✓ Free delivery within 5km</li>
+              <li>✓ Steel tiffin on request</li>
+              <li>✓ Less spice? Just tell us</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packs">
+      <div class="wrap">
+        <p class="eyebrow">For the whole week</p>
+        <h2>Tiffin packs</h2>
+        <p class="intro">Prepay for a week or a month of lunches and we will deliver to your desk or doorstep, Monday to Saturday.</p>
+        <div class="packs">
+          <article class="pack">
+            <span class="tag">Try it</span>
+            <h3>Weekday pack · 6 lunches</h3>
+            <p>One thali a day, Monday to Saturday. Skip any day with a message the previous night.</p>
+            <span class="amount">₹780</span>
+          </article>
+          <article class="pack featured">
+            <span class="tag">Most popular</span>
+            <h3>Monthly pack · 24 lunches</h3>
+            <p>Four weeks of rotating menus, two boiled eggs a week on the house, priority delivery slot.</p>
+            <span class="amount">₹2,950</span>
+          </article>
+          <article class="pack">
+            <span class="tag">For the family</span>
+            <h3>Family dinner · 4 boxes</h3>
+            <p>Friday dinner for four: biryani or parotta-salna, raita, brinjal curry and a sweet.</p>
+            <span class="amount">₹499</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="wrap order">
+        <div>
+          <p class="eyebrow">Lunch order</p>
+          <h2>Order for today</h2>
+          <p class="intro" style="margin-bottom: 10px">Fill in the details and we will confirm your order on WhatsApp. Lunch delivery runs 12pm to 1:30pm across T. Nagar, Mylapore and Nandanam.</p>
+          <p style="font-size: .88rem; color: var(--muted)">Orders placed after 10am are moved to the next working day.</p>
+        </div>
+        <form id="orderForm" novalidate>
+          <div class="row">
+            <div>
+              <label for="oname">Name</label>
+              <input id="oname" autocomplete="name" placeholder="Your name" required />
+              <p class="err" id="onameErr"></p>
+            </div>
+            <div>
+              <label for="ophone">Phone</label>
+              <input id="ophone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required />
+              <p class="err" id="ophoneErr"></p>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="oqty">Number of thalis</label>
+              <select id="oqty">
+                <option value="1">1 thali — ₹139</option>
+                <option value="2">2 thalis — ₹278</option>
+                <option value="3">3 thalis — ₹417</option>
+                <option value="4">4 thalis — ₹556</option>
+              </select>
+              <p class="err"></p>
+            </div>
+            <div>
+              <label for="oarea">Delivery area</label>
+              <select id="oarea" required>
+                <option value="">Choose an area</option>
+                <option>T. Nagar</option>
+                <option>Mylapore</option>
+                <option>Nandanam</option>
+                <option>Alwarpet</option>
+              </select>
+              <p class="err" id="oareaErr"></p>
+            </div>
+          </div>
+          <div>
+            <label for="oaddress">Delivery address</label>
+            <textarea id="oaddress" rows="2" placeholder="Flat, street, landmark" required></textarea>
+            <p class="err" id="oaddressErr"></p>
+          </div>
+          <div>
+            <label for="onote">Kitchen note (optional)</label>
+            <input id="onote" placeholder="e.g. less chilli, no curd, extra appalam" />
+          </div>
+          <div class="total"><span>Total today</span><span id="orderTotal">₹139</span></div>
+          <button class="btn btn-solid" type="submit">Place lunch order</button>
+          <div class="summary" id="summary" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Ada's Kitchen · T. Nagar, Chennai</span>
+    <span>Cooked by Ada &amp; Selvi, every single morning</span>
+  </footer>
+
+  <script>
+    const menus = [
+      { title: "Monday · Vathal Kuzhambu day", price: "₹139", items: ["Vathal kuzhambu with sundakkai", "Beans poriyal with fresh coconut", "Keerai masiyal", "Appalam, curd and pickle"] },
+      { title: "Tuesday · Sambar &amp; drumstick day", price: "₹139", items: ["Drumstick sambar", "Cabbage poriyal", "Potato roast with curry leaves", "Appalam, curd and pickle"] },
+      { title: "Wednesday · Rasam &amp; greens day", price: "₹129", items: ["Lemon rasam", "Arai keerai poriyal", "Urulaikizhangu varuval", "Appalam and curd"] },
+      { title: "Thursday · Kara Kuzhambu day", price: "₹149", items: ["Kara kuzhambu with brinjal", "Carrot and beans poriyal", "Vendakkai fry", "Appalam, curd and pickle"] },
+      { title: "Friday · Mor Kuzhambu day", price: "₹139", items: ["Mor kuzhambu with ash gourd", "Raw banana podimas", "Spring onion poriyal", "Appalam and vadagam"] },
+      { title: "Saturday · Biryani day", price: "₹179", items: ["Ambur-style vegetable biryani", "Onion raita", "Brinjal curry", "Bread halwa (small cup)"] }
+    ];
+    const dayButtons = document.querySelectorAll(".day");
+    dayButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        dayButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        const menu = menus[Number(button.dataset.day)];
+        document.getElementById("menuTitle").innerHTML = menu.title;
+        document.getElementById("menuPrice").textContent = menu.price;
+        const list = document.getElementById("menuItems");
+        list.innerHTML = "";
+        menu.items.forEach((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          list.appendChild(li);
+        });
+      });
+    });
+
+    const qty = document.getElementById("oqty");
+    const totalOut = document.getElementById("orderTotal");
+    qty.addEventListener("change", () => {
+      totalOut.textContent = "₹" + Number(qty.value) * 139;
+    });
+
+    const orderForm = document.getElementById("orderForm");
+    const summary = document.getElementById("summary");
+    orderForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("oname").value.trim();
+      const phone = document.getElementById("ophone").value.replace(/\D/g, "");
+      const area = document.getElementById("oarea").value;
+      const address = document.getElementById("oaddress").value.trim();
+      let valid = true;
+
+      [["onameErr", ""], ["ophoneErr", ""], ["oareaErr", ""], ["oaddressErr", ""]].forEach(([id]) => { document.getElementById(id).textContent = ""; });
+      if (name.length < 2) { document.getElementById("onameErr").textContent = "Please add your name."; valid = false; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { document.getElementById("ophoneErr").textContent = "Enter a 10-digit mobile number."; valid = false; }
+      if (!area) { document.getElementById("oareaErr").textContent = "Choose your delivery area."; valid = false; }
+      if (address.length < 8) { document.getElementById("oaddressErr").textContent = "Add a bit more address detail."; valid = false; }
+      if (!valid) { summary.classList.remove("show"); return; }
+
+      const count = Number(qty.value);
+      summary.innerHTML = "<strong>Order noted for " + name.split(" ")[0] + "!</strong><br />" + count + " thali" + (count > 1 ? "s" : "") + " · " + area + " · " + totalOut.textContent + "<br />We will WhatsApp " + phone.slice(0, 2) + "••••" + phone.slice(-3) + " shortly to confirm.";
+      summary.classList.add("show");
+      orderForm.reset();
+      totalOut.textContent = "₹139";
+    });
+  </script>
+</body>
+</html>
